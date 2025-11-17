@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef } from "react";
 import { gsap } from "gsap";
 
 const GuitarStringBar = () => {
@@ -21,7 +21,7 @@ const GuitarStringBar = () => {
     if (windowWidth > 1200) {
       finalPath = `M 300 100 Q ${dets.clientX} ${dets.clientY} 900 100`;
     } else if (windowWidth <= 1200 && windowWidth > 900) {
-      finalPath = `M 300 100 Q ${dets.clientX} ${dets.clientY}  900 100`;
+      finalPath = `M 225 100 Q ${dets.clientX} ${dets.clientY}  675 100`;
     } else if (windowWidth <= 900 && windowWidth > 600) {
       finalPath = `M 150 100 Q ${dets.clientX} ${dets.clientY} 450 100`;
     } else if (windowWidth <= 600 && windowWidth > 300) {
@@ -63,20 +63,20 @@ const GuitarStringBar = () => {
 
   return (
     <div
-      className="h-[200px] w-[100%] flex justify-center items-center bg-slate-50 relative"
+      className="h-[150px] w-[100%] flex justify-center items-center bg-slate-50 relative"
       onMouseMove={changePosition}
       onMouseLeave={resetPosition}
     >
       {windowWidth > 1200 && (
         <svg
           width="1200"
-          height="200"
+          height="150"
           className="w-80% flex justify-center items-center"
         >
           <path
             ref={svgRef}
             d="M 300 100 Q 600 100 900 100"
-            stroke="orange"
+            stroke="black"
             strokeWidth="2.5"
             fill="transparent"
           />
@@ -85,13 +85,13 @@ const GuitarStringBar = () => {
       {windowWidth <= 1200 && windowWidth > 900 && (
         <svg
           width="900"
-          height="200"
+          height="150"
           className="w-80% flex justify-center items-center"
         >
           <path
             ref={svgRef}
             d="M 225 100 Q 450 100 675 100"
-            stroke="orange"
+            stroke="black"
             strokeWidth="2.5"
             fill="transparent"
           />
@@ -100,13 +100,13 @@ const GuitarStringBar = () => {
       {windowWidth <= 900 && windowWidth > 600 && (
         <svg
           width="600"
-          height="200"
+          height="150"
           className="w-80% flex justify-center items-center"
         >
           <path
             ref={svgRef}
             d="M 150 100 Q 300 100 450 100"
-            stroke="orange"
+            stroke="black"
             strokeWidth="2.5"
             fill="transparent"
           />
@@ -115,13 +115,13 @@ const GuitarStringBar = () => {
       {windowWidth <= 600 && windowWidth > 300 && (
         <svg
           width="300"
-          height="200"
+          height="150"
           className="w-80% flex justify-center items-center"
         >
           <path
             ref={svgRef}
             d="M 75 100 Q 150 100 225 100"
-            stroke="orange"
+            stroke="black"
             strokeWidth="2.5"
             fill="transparent"
           />
@@ -130,13 +130,13 @@ const GuitarStringBar = () => {
       {windowWidth <= 300 && (
         <svg
           width="100"
-          height="200"
+          height="150"
           className="w-80% flex justify-center items-center"
         >
           <path
             ref={svgRef}
             d="M 25 100 Q 50 100 75 100"
-            stroke="orange"
+            stroke="black"
             strokeWidth="2.5"
             fill="transparent"
           />

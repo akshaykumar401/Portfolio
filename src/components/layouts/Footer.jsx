@@ -108,7 +108,7 @@ const Footer = () => {
         className="w-full h-1/8 flex flex-col items-center justify-center pb-2"
       >
         <p className="text-sm">
-          &copy; 2024 Your Company. All rights reserved.
+          &copy; 2025 Akshay Kumar. All rights reserved.
         </p>
       </section>
     </div>

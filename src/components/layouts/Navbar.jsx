@@ -1,9 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import "remixicon/fonts/remixicon.css";
 import useScrollToSection from "../../hooks/useScrollToSection";
 
 const Navbar = () => {
+  const [lastScrollY, setLastScrollY] = useState(0);
+
   const navbarRef = useRef(null);
   const headingRef = useRef(null);
 
@@ -84,10 +86,40 @@ const Navbar = () => {
     closeMobileNavbar()
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+
+      if ( currentScrollY < 50 ) {
+        // Hello
+        // 𐔌՞ ܸ.ˬ.ܸ՞𐦯
+      } else if (currentScrollY > lastScrollY) {
+        gsap.to(navbarRef.current, {
+          y: -100,
+          opacity: 0,
+          duration: 0.7,
+          ease: "back.out(1.7)",
+        });
+      } else {
+        gsap.to(navbarRef.current, {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          ease: "back.out(1.7)",
+        });
+      }
+
+      setLastScrollY(currentScrollY);
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, [lastScrollY]);
+
   return (
     <div
       ref={navbarRef}
-      className="w-full sticky top-0 bg-slate-50 h-16 px-12 flex items-center justify-between z-50 shadow-2xl"
+      className="w-full fixed top-0 bg-slate-50 h-16 px-12 flex items-center justify-between z-50 shadow-2xl"
     >
       <h1
         ref={headingRef}
@@ -151,7 +183,7 @@ const Navbar = () => {
 
       <nav
         ref={mobileNavbarRef}
-        className="lg:hidden flex bg-white/30 h-screen fixed w-[50%] sm:w-[40%] right-0 top-0 px-16 flex-col items-center justify-center gap-12 backdrop-blur-5xl shadow-lg"
+        className="lg:hidden flex bg-white/10 backdrop-blur-sm h-screen fixed w-[50%] sm:w-[40%] right-0 top-0 px-16 flex-col items-center justify-center gap-12 backdrop-blur-5xl shadow-lg"
       >
         <div className="w-auto px-4 py-2 flex items-center justify-center z-50 mobileButton">
           <button
