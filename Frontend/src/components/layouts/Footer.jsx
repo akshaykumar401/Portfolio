@@ -78,18 +78,21 @@ const Footer = () => {
           <h3 className="text-2xl font-bold">Connect</h3>
           <div className="flex gap-4 text-2xl">
             <Link
+              target="_blank"
               to="https://github.com/akshaykumar401"
               className="hover:text-gray-300 hover:scale-150 duration-200"
             >
               <i className="ri-github-line"></i>
             </Link>
             <Link
+              target="_blank"
               to="https://www.linkedin.com/in/akshay-kumar-2512b529a/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
               className="hover:text-gray-300 hover:scale-150 duration-200"
             >
               <i className="ri-linkedin-fill"></i>
             </Link>
             <Link
+              target="_blank"
               to="mailto:akshaykumar835103@gmail.com"
               className="hover:text-gray-300 hover:scale-150 duration-200"
             >
