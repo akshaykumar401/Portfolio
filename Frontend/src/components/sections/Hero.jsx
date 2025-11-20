@@ -150,7 +150,7 @@ const Hero = () => {
         </p>
         <Link
           ref={buttonRef}
-          to=""
+          to="/resume"
           className="bg-blue-600 text-white px-6 py-3 rounded-full hover:bg-blue-700 uppercase"
         >
           Download Resume
