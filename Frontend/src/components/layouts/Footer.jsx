@@ -1,9 +1,11 @@
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import "remixicon/fonts/remixicon.css";
 import useScrollToSection from "../../hooks/useScrollToSection";
 import { Link } from "react-router-dom";
+import gsap from "gsap";
 
 const Footer = () => {
+  const footerRef = useRef(null);
   const footerContentRef = useRef(null);
   const footerCopyrightRef = useRef(null);
   const scrollToSection = useScrollToSection();
@@ -13,8 +15,22 @@ const Footer = () => {
     scrollToSection(page);
   };
 
+  useEffect(() => {
+    gsap.from(footerRef.current, {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      ease: "power3.out",
+      // delay: 0.5,
+      scrollTrigger: {
+        trigger: footerRef.current,
+        start: "top 80%",
+      }
+    })
+  }, []);
+
   return (
-    <div className="w-full h-auto bg-slate-900 text-white shadow-2xl">
+    <div ref={footerRef} className="w-full h-auto bg-slate-900 text-white shadow-2xl">
       {/* Section for Footer Content */}
       <section
         ref={footerContentRef}
@@ -86,7 +102,7 @@ const Footer = () => {
             </Link>
             <Link
               target="_blank"
-              to="https://www.linkedin.com/in/akshay-kumar-2512b529a/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+              to="https://www.linkedin.com/in/akshay-kumar-2512b529a"
               className="hover:text-gray-300 hover:scale-150 duration-200"
             >
               <i className="ri-linkedin-fill"></i>

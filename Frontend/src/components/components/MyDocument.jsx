@@ -1,5 +1,11 @@
-import React from "react";
-import { Page, Text, View, Document, StyleSheet } from "@react-pdf/renderer";
+import {
+  Page,
+  Text,
+  View,
+  Document,
+  StyleSheet,
+  Link,
+} from "@react-pdf/renderer";
 
 // Create styles
 const styles = StyleSheet.create({
@@ -62,7 +68,7 @@ const styles = StyleSheet.create({
   educationSubtextHeading: {
     fontSize: 12,
     fontWeight: 600,
-    fontStyle: 'italic',
+    fontStyle: "italic",
     marginLeft: 39,
   },
   educationSubtextdesc: {
@@ -81,8 +87,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     width: "90%",
     gap: 20,
-    height: 20,
+    height: "auto",
     marginHorizontal: 16,
+  },
+  skillHeadingWidth: {
+    width: "25%",
+  },
+  skillsDescriptionWidth: {
+    width: "75%",
   },
 });
 
@@ -96,12 +108,21 @@ const MyDocument = () => (
           <Text style={styles.name}>Akshay Kumar</Text>
           <Text style={styles.subtext}>Portfolio: xyz.com</Text>
           <Text style={styles.subtext}>
-            Github: https://github.com/akshaykumar401
+            Github:{" "}
+            <Link style={{color: 'black', textDecoration: 'none'}} href="https://github.com/akshaykumar401">
+              https://github.com/akshaykumar401
+            </Link>
           </Text>
         </View>
         <View>
           <Text style={styles.subtext}>Email: akshaykumar835103@gmail.com</Text>
           <Text style={styles.subtext}>Phone: +91 9546024788</Text>
+          <Text style={styles.subtext}>
+            LinkedIn:{" "}
+            <Link style={{color: 'black', textDecoration: 'none'}} href="www.linkedin.com/in/akshay-kumar-2512b529a">
+              www.linkedin.com/in/akshay-kumar-2512b529a
+            </Link>
+          </Text>
         </View>
       </View>
 
@@ -138,28 +159,67 @@ const MyDocument = () => (
       <View style={styles.HRLine} />
       <View style={styles.skillContainer}>
         <View style={styles.skill}>
-          <Text style={styles.educationSubtextHeading}>•  Languages:</Text>
-          <Text style={styles.educationSubtextdesc}>C, C++, Python, JavaScript, HTML, PHP, SQL</Text>
+          <View style={styles.skillHeadingWidth}>
+            <Text style={styles.educationSubtextHeading}>• Languages</Text>
+          </View>
+          <View style={styles.skillsDescriptionWidth}>
+            <Text style={styles.educationSubtextdesc}>
+              C, C++, Python, JavaScript, HTML, PHP, SQL
+            </Text>
+          </View>
         </View>
         <View style={styles.skill}>
-          <Text style={styles.educationSubtextHeading}>•  Frameworks:</Text>
-          <Text style={styles.educationSubtextdesc}>Express, Flask, React, Tailwind CSS, React Native, Flutter, Node JS</Text>
+          <View style={styles.skillHeadingWidth}>
+            <Text style={styles.educationSubtextHeading}>• Frameworks</Text>
+          </View>
+          <View style={styles.skillsDescriptionWidth}>
+            <Text style={styles.educationSubtextdesc}>
+              Express, Flask, React, Tailwind CSS, React Native, Flutter, Node
+              JS
+            </Text>
+          </View>
         </View>
         <View style={styles.skill}>
-          <Text style={styles.educationSubtextHeading}>•  Tools:</Text>
-          <Text style={styles.educationSubtextdesc}>Git, GitHub, Postman, VS Code, Vim.</Text>
+          <View style={styles.skillHeadingWidth}>
+            <Text style={styles.educationSubtextHeading}>• Tools</Text>
+          </View>
+          <View style={styles.skillsDescriptionWidth}>
+            <Text style={styles.educationSubtextdesc}>
+              Git, GitHub, Postman, VS Code, Vim.
+            </Text>
+          </View>
         </View>
         <View style={styles.skill}>
-          <Text style={styles.educationSubtextHeading}>•  Extra Skills:</Text>
-          <Text style={styles.educationSubtextdesc}>Data Structure and Algorithem.</Text>
+          <View style={styles.skillHeadingWidth}>
+            <Text style={styles.educationSubtextHeading}>• Extra Skills</Text>
+          </View>
+          <View style={styles.skillsDescriptionWidth}>
+            <Text style={styles.educationSubtextdesc}>
+              Data Structure and Algorithem.
+            </Text>
+          </View>
         </View>
         <View style={styles.skill}>
-          <Text style={styles.educationSubtextHeading}>•  Hobbies:</Text>
-          <Text style={styles.educationSubtextdesc}>Coding Side Project, Game Devlopment, Learning New Language, Robotics.</Text>
+          <View style={styles.skillHeadingWidth}>
+            <Text style={styles.educationSubtextHeading}>• Hobbies</Text>
+          </View>
+          <View style={styles.skillsDescriptionWidth}>
+            <Text style={styles.educationSubtextdesc}>
+              Coding Side Project, Game Devlopment, Learning New Language,
+              Robotics.
+            </Text>
+          </View>
         </View>
         <View style={styles.skill}>
-          <Text style={styles.educationSubtextHeading}>•  Soft Skills:</Text>
-          <Text style={styles.educationSubtextdesc}>Communication, Collabration & Teamwork, Problem Solving, Adaptability.</Text>
+          <View style={styles.skillHeadingWidth}>
+            <Text style={styles.educationSubtextHeading}>• Soft Skills</Text>
+          </View>
+          <View style={styles.skillsDescriptionWidth}>
+            <Text style={styles.educationSubtextdesc}>
+              Communication, Collabration & Teamwork, Problem Solving,
+              Adaptability.
+            </Text>
+          </View>
         </View>
       </View>
 

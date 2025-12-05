@@ -300,11 +300,14 @@ const Skills = () => {
     });
     gsap.to(skillConstantsRef.current, {
       x: '-2699px',
+      ease: "none",
       scrollTrigger: {
         trigger: skillRef.current,
         start: "top 0%",
         end: "top -80%",
         scrub: 2,
+        opacity: 0,
+
         pin: true,
       },
     });
@@ -324,7 +327,7 @@ const Skills = () => {
       </h2>
       <div
         ref={skillConstantsRef}
-        className="h-[65%] flex flex-row gap-8 w-[95%] mt-16 text-black"
+        className="h-[65%] flex flex-row gap-8 w-[95%] mt-16 text-black ml-16"
       >
         {skills.map((skill, index) => (
           <SkillCard key={index} heading={skill.heading} skills={skill.skill} />
