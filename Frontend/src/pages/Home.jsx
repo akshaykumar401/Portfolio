@@ -1,4 +1,4 @@
-import React, { useRef, useEffect } from 'react'
+import React, { useEffect, useRef } from 'react'
 import { gsap } from 'gsap/gsap-core'
 import Hero from '../components/sections/Hero.jsx'
 import About from '../components/sections/About.jsx'
