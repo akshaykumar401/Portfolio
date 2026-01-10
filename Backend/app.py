@@ -25,7 +25,7 @@ mail = Mail(app)
 def index():
   password = os.getenv('MAIL_PASSWORD')
   return jsonify({
-    'message': f'Hello This Message is from Flask Mail App! Your mail password is {password}',
+    'message': f'Hello This Message is from Flask Mail App! Your mail password is {password} and your mail username is {os.getenv("MAIL_USERNAME")}',
     'status': 'success',
     'code': 200,
     'data': None
