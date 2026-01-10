@@ -1,6 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import 'remixicon/fonts/remixicon.css'
 
 const Projects = () => {
   const projectRef = useRef();
@@ -11,21 +12,37 @@ const Projects = () => {
       id: 1,
       title: "What happened in Thailand?",
       img: "https://picsum.photos/id/10/800/450",
+      github: "",
+      live: "",
+      description:"",
+      techStack:[""],
     },
     {
       id: 2,
       title: "Exploring the Springs",
       img: "https://picsum.photos/id/11/800/450",
+      github: "",
+      live: "",
+      description:"",
+      techStack:[""],
     },
     {
       id: 3,
       title: "Manatee Coexistence",
       img: "https://picsum.photos/id/12/800/450",
+      github: "",
+      live: "",
+      description:"",
+      techStack:[""],
     },
     {
       id: 4,
       title: "Wildlife Wonders",
       img: "https://picsum.photos/id/13/800/450",
+      github: "",
+      live: "",
+      description:"",
+      techStack:[""],
     },
   ];
 
@@ -45,22 +62,19 @@ const Projects = () => {
     );
     if (!cards.length) return;
 
-    // 1. Setup the main horizontal scroll
+    const totalMovement = () => container.scrollWidth - window.innerWidth;
+
+    // 1. The Main Horizontal Scroll Animation
     const mainTween = gsap.to(cards, {
-      x: () =>
-        -(
-          container.scrollWidth -
-          window.innerWidth / 2 -
-          (cards[0].offsetWidth || 0) / 2
-        ),
+      x: () => -(totalMovement() || 0),
       ease: "none",
       scrollTrigger: {
         trigger: section,
         pin: true,
-        scrub: 0.2,
         start: "top top",
-        end: () => `+=${container.scrollWidth}`,
-        snap: 1 / (cards.length - 1),
+        end: () => `+=${Math.max(0, totalMovement())}`,
+        snap: 1 / ( cards.length - 1),
+        scrub: true,
       },
     });
 
@@ -114,7 +128,7 @@ const Projects = () => {
           {projectsDetails.map((slide) => (
             <div
               key={slide.id}
-              className="card-container w-[30vw] flex-shrink-0"
+              className="card-container w-[12rem] sm:w-[15rem] md:w-[20rem] lg:w-[25rem] flex-shrink-0"
             >
               <div className="w-full bg-white rounded-[2.5rem] px-6 shadow-[0_20px_50px_rgba(0,0,0,0.1)] text-center">
                 <img
@@ -123,23 +137,27 @@ const Projects = () => {
                   className="w-full aspect-video object-cover rounded-[1.5rem] mb-6"
                 />
 
-                <div className="space-y-4">
-                  <div className="flex justify-center text-orange-400 text-lg">
-                    ★★★★★
-                  </div>
+                <div className="space-y-2">
+                  {/* Project Title */}
                   <h2 className="text-2xl font-bold text-gray-900 leading-tight">
-                    {slide.title}
+                    Tic Tac Toe Game
                   </h2>
+                  {/* Project Description */}
                   <p className="text-gray-500 text-sm leading-relaxed max-w-[250px] mx-auto">
-                    Kayaks crowd Three Sisters Springs, where people and
-                    manatees maintain controversial coexistence.
+                    A classic Tic Tac Toe game built with React, featuring a
+                    sleek design and interactive gameplay.
                   </p>
-                  <button className="text-blue-600 font-bold flex items-center justify-center w-full group">
-                    Find Out More
-                    <span className="ml-1 text-2xl transition-transform group-hover:translate-x-1">
-                      ›
-                    </span>
-                  </button>
+                  <div className="pb-4">
+                    <button className="cursor-pointer mt-4 px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">
+                      <i className="ri-arrow-right-up-line"></i>
+                    </button>
+                    <button className="cursor-pointer mt-4 ml-4 px-4 py-2 bg-gray-300 text-gray-700 rounded-full hover:bg-gray-400 transition">
+                      <i className="ri-github-line"></i>
+                    </button>
+                    <button className="cursor-pointer mt-4 ml-4 px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition">
+                      <i className="ri-eye-line"></i>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
