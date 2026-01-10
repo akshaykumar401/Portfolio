@@ -23,8 +23,9 @@ mail = Mail(app)
 # -------------------------------------------------------------
 @app.route('/')
 def index():
+  password = os.getenv('MAIL_PASSWORD')
   return jsonify({
-    'message': 'Hello This Message is from Flask Mail App!',
+    'message': f'Hello This Message is from Flask Mail App! Your mail password is {password}',
     'status': 'success',
     'code': 200,
     'data': None
