@@ -19,19 +19,6 @@ app.config['MAIL_DEFAULT_SENDER'] = os.getenv('MAIL_USERNAME')
 mail = Mail(app)
 
 # -------------------------------------------------------------
-# Router for Starting Server
-# -------------------------------------------------------------
-@app.route('/')
-def index():
-  password = os.getenv('MAIL_PASSWORD')
-  return jsonify({
-    'message': f'Hello This Message is from Flask Mail App! Your mail password is {password} and your mail username is {os.getenv("MAIL_USERNAME")}',
-    'status': 'success',
-    'code': 200,
-    'data': None
-  }), 200
-
-# -------------------------------------------------------------
 # Router for Sending Mail
 # -------------------------------------------------------------
 @app.route('/send-mail', methods=['POST'])
