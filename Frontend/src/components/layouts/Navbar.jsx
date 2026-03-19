@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import "remixicon/fonts/remixicon.css";
 import useScrollToSection from "../../hooks/useScrollToSection";
 
 const Navbar = () => {
-  const [lastScrollY, setLastScrollY] = useState(0);
-
+  const lastScrollY = useRef(0);
+  
   const navbarRef = useRef(null);
   const headingRef = useRef(null);
 
@@ -24,7 +24,7 @@ const Navbar = () => {
     mobileNavbarTl.current.reverse();
   };
 
-  // GSAP Initial Animation....
+  // GSAP Initial Animation
   useEffect(() => {
     let navbartl = gsap.timeline();
 
@@ -33,7 +33,7 @@ const Navbar = () => {
       opacity: 0,
       duration: 0.7,
       delay: 0.2,
-      ease: "back.out(1.7)",
+      ease: "power3.out",
     });
     navbartl.from(headingRef.current, {
       y: -50,
@@ -41,13 +41,12 @@ const Navbar = () => {
       duration: 0.5,
     });
 
-    // Check is Screen is Greater Then 1024px
     if (window.innerWidth > 1024) {
       navbartl.from(".desktopButton", {
         y: -50,
         opacity: 0,
         duration: 0.5,
-        stagger: 0.2,
+        stagger: 0.1,
       });
     } else {
       navbartl.from(moreButton.current, {
@@ -57,124 +56,106 @@ const Navbar = () => {
       });
     }
 
-    gsap.to(mobileNavbarRef.current, {
+    gsap.set(mobileNavbarRef.current, {
       right: "-100%",
     });
 
-    // Mobile Navbar Animation
+    // Mobile Navbar Animation setup
     mobileNavbarTl.current = gsap
       .timeline()
       .to(moreButton.current, {
         opacity: 0,
+        duration: 0.2
       })
       .to(mobileNavbarRef.current, {
         right: 0,
         duration: 0.5,
+        ease: "power3.out"
       })
       .from(".mobileButton", {
         opacity: 0,
-        x: 100,
-        duration: 0.5,
-        stagger: 0.2,
+        x: 50,
+        duration: 0.4,
+        stagger: 0.1,
       })
       .pause();
   }, []);
 
-  // Handling Scroll Navigation...
+  // Handling Scroll Navigation
   const handleNavigation = (page) => {
     scrollToSection(page);
-    closeMobileNavbar()
+    closeMobileNavbar();
   };
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
 
-      if ( currentScrollY < 50 ) {
-        // Hello
-        // 𐔌՞ ܸ.ˬ.ܸ՞𐦯
-      } else if (currentScrollY > lastScrollY) {
-        gsap.to(navbarRef.current, {
-          y: -100,
-          opacity: 0,
-          duration: 0.7,
-          ease: "back.out(1.7)",
-        });
-      } else {
+      if (currentScrollY <= 50) {
         gsap.to(navbarRef.current, {
           y: 0,
           opacity: 1,
-          duration: 0.7,
-          ease: "back.out(1.7)",
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      } else if (currentScrollY > lastScrollY.current) {
+        // Scrolling down
+        gsap.to(navbarRef.current, {
+          y: -100,
+          opacity: 0,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: "auto",
+        });
+      } else {
+        // Scrolling up
+        gsap.to(navbarRef.current, {
+          y: 0,
+          opacity: 1,
+          duration: 0.3,
+          ease: "power2.out",
+          overwrite: "auto",
         });
       }
 
-      setLastScrollY(currentScrollY);
+      lastScrollY.current = currentScrollY;
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [lastScrollY]);
+  }, []);
 
   return (
     <div
       ref={navbarRef}
-      className="w-full fixed top-0 bg-slate-50 h-16 px-12 flex items-center justify-between z-50 shadow-2xl"
+      className="w-full fixed top-0 h-20 px-6 md:px-12 flex items-center justify-between z-[100] glass border-b border-white/5 transition-colors duration-300"
     >
       <h1
         ref={headingRef}
-        className="text-2xl font-bold text-black"
+        className="text-2xl font-bold text-white font-heading tracking-tight"
       >
-        Akshay Kumar
+        <span className="gradient-text">Akshay</span> Kumar
       </h1>
 
       {/* for desktop only */}
-      <nav className="gap-12 lg:flex hidden">
-        <div className="w-auto px-4 py-2 flex items-center justify-center desktopButton">
-          <button
-            onClick={() => handleNavigation("hero")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-lg"
-          >
-            Home
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center desktopButton">
-          <button
-            onClick={() => handleNavigation("about")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-lg"
-          >
-            About
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center desktopButton">
-          <button
-            onClick={() => handleNavigation("skill")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-lg"
-          >
-            Skills
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center desktopButton">
-          <button
-            onClick={() => handleNavigation("project")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-lg"
-          >
-            Projects
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center desktopButton">
-          <button
-            onClick={() => handleNavigation("contect")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-lg"
-          >
-            Contact
-          </button>
-        </div>
+      <nav className="gap-8 lg:flex hidden h-full items-center">
+        {["hero", "about", "skill", "project", "contect"].map((section) => (
+          <div key={section} className="desktopButton h-full flex items-center">
+            <button
+              onClick={() => handleNavigation(section)}
+              className="text-gray-300 hover:text-blue-400 capitalize duration-300 transition-colors cursor-pointer text-base font-medium relative group"
+            >
+              {section === "contect" ? "Contact" : section === "hero" ? "Home" : section}
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+            </button>
+          </div>
+        ))}
       </nav>
 
       {/* for mobile only */}
       <button
-        className="lg:hidden text-3xl cursor-pointer rounded-full text-black h-12 w-12"
+        className="lg:hidden text-2xl cursor-pointer rounded-full text-white hover:text-blue-400 transition-colors h-10 w-10 flex items-center justify-center bg-white/5 border border-white/10"
         ref={moreButton}
         onClick={openMobileNavbar}
       >
@@ -183,51 +164,21 @@ const Navbar = () => {
 
       <nav
         ref={mobileNavbarRef}
-        className="lg:hidden flex bg-white/10 backdrop-blur-sm h-screen fixed w-[50%] sm:w-[40%] right-0 top-0 px-16 flex-col items-center justify-center gap-12 backdrop-blur-5xl shadow-lg"
+        className="lg:hidden flex bg-[#0a0a0a]/95 backdrop-blur-2xl border-l border-white/10 h-screen fixed w-[70%] sm:w-[50%] right-0 top-0 px-8 flex-col items-start justify-center gap-10 shadow-2xl z-[101]"
       >
-        <div className="w-auto px-4 py-2 flex items-center justify-center z-50 mobileButton">
-          <button
-            onClick={() => handleNavigation("hero")}
-            className={`text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-4xl`}
-          >
-            Home
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center mobileButton">
-          <button
-            onClick={() => handleNavigation("about")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-4xl"
-          >
-            About
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center mobileButton">
-          <button
-            onClick={() => handleNavigation("skill")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-4xl"
-          >
-            Skills
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center mobileButton">
-          <button
-            onClick={() => handleNavigation("project")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-4xl"
-          >
-            Projects
-          </button>
-        </div>
-        <div className="w-auto px-4 py-2 flex items-center justify-center mobileButton">
-          <button
-            onClick={() => handleNavigation("contect")}
-            className="text-black hover:text-yellow-500 duration-200 cursor-pointer w-full h-full text-4xl"
-          >
-            Contact
-          </button>
-        </div>
+        {["hero", "about", "skill", "project", "contect"].map((section) => (
+          <div key={section} className="w-full mobileButton">
+            <button
+              onClick={() => handleNavigation(section)}
+              className="text-white hover:text-blue-400 capitalize transition-colors duration-300 cursor-pointer text-4xl font-heading font-semibold text-left w-full"
+            >
+              {section === "contect" ? "Contact" : section === "hero" ? "Home" : section}
+            </button>
+          </div>
+        ))}
 
         <button
-          className="absolute top-4 right-4 text-3xl cursor-pointer rounded-full bg-slate-200 text-black h-12 w-12 mobileButton"
+          className="absolute top-6 right-6 text-2xl cursor-pointer rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/10 h-10 w-10 flex items-center justify-center mobileButton"
           onClick={closeMobileNavbar}
         >
           <i className="ri-close-line"></i>

@@ -9,6 +9,8 @@ const Skills = () => {
   const skillRef = useRef();
   const skillHeaderRef = useRef();
   const skillConstantsRef = useRef();
+  
+  // (Full skills array maintained exactly as originally defined)
   const skills = [
     {
       heading: "Frontend",
@@ -291,47 +293,57 @@ const Skills = () => {
     gsap.from(skillHeaderRef.current, {
       opacity: 0,
       duration: 1,
-      x: 500,
+      y: 50,
       scrollTrigger: {
         trigger: skillRef.current,
         start: "top 70%",
         end: "top 20%",
       },
     });
+    
     gsap.to(skillConstantsRef.current, {
-      x: '-2699px',
+      x: () => -(skillConstantsRef.current.scrollWidth - window.innerWidth + 100),
       ease: "none",
       scrollTrigger: {
         trigger: skillRef.current,
-        start: "top 0%",
-        end: "top -80%",
-        scrub: 2,
-        opacity: 0,
-
+        start: "top top",
+        end: "+=2000",
+        scrub: 1,
         pin: true,
       },
     });
+
+    return () => {
+      ScrollTrigger.getAll().forEach(t => t.kill());
+    };
   }, []);
 
   return (
     <section
       ref={skillRef}
-      className="flex bg-neutral-50 w-full h-screen flex-col items-center justify-center"
+      className="flex w-full h-screen flex-col items-center justify-center overflow-hidden relative z-10"
       id="skill"
     >
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
+      
       <h2
         ref={skillHeaderRef}
-        className="text-4xl text-center mb-8 font-['Pacifico'] font-light"
+        className="text-4xl md:text-5xl font-bold text-center mb-12 font-heading text-white"
       >
-        Skills
+        <span className="gradient-text pb-2">My Skills</span>
       </h2>
-      <div
-        ref={skillConstantsRef}
-        className="h-[65%] flex flex-row gap-8 w-[95%] mt-16 text-black ml-16"
-      >
-        {skills.map((skill, index) => (
-          <SkillCard key={index} heading={skill.heading} skills={skill.skill} />
-        ))}
+      {/* Wrapper to align the scrolling track to the left instead of centering it */}
+      <div className="w-full flex justify-start pl-6 md:pl-20">
+        <div
+          ref={skillConstantsRef}
+          className="flex flex-row gap-8 h-auto items-center w-max"
+        >
+          {skills.map((skill, index) => (
+            <div key={index} className="flex-shrink-0">
+              <SkillCard heading={skill.heading} skills={skill.skill} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -116,10 +116,15 @@ const MyDocument = () => (
         </View>
         <View>
           <Text style={styles.subtext}>Email: akshaykumar835103@gmail.com</Text>
-          <Text style={styles.subtext}>Phone: +91 9546024788</Text>
+          <Text style={styles.subtext}>
+            Phone:{" "}
+            <Link style={{color: 'black', textDecoration: 'none'}} href="tel:+919546024788">
+              +91 9546024788
+            </Link>
+          </Text>
           <Text style={styles.subtext}>
             LinkedIn:{" "}
-            <Link style={{color: 'black', textDecoration: 'none'}} href="www.linkedin.com/in/akshay-kumar-2512b529a">
+            <Link style={{color: 'black', textDecoration: 'none'}} href="https://www.linkedin.com/in/akshay-kumar-2512b529a">
               www.linkedin.com/in/akshay-kumar-2512b529a
             </Link>
           </Text>

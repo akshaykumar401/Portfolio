@@ -4,7 +4,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import 'remixicon/fonts/remixicon.css'
 
 const Projects = () => {
-  const projectRef = useRef();
+  const projectRef = useRef(null);
   const projectContainerRef = useRef(null);
 
   const projectsDetails = [
@@ -47,7 +47,6 @@ const Projects = () => {
   ];
 
   useEffect(() => {
-    // Guard against SSR
     if (typeof window === "undefined") return;
 
     gsap.registerPlugin(ScrollTrigger);
@@ -56,7 +55,6 @@ const Projects = () => {
     const section = projectRef.current;
     if (!container || !section) return;
 
-    // Use container-scoped selection to avoid querying the whole document
     const cards = gsap.utils.toArray(
       container.querySelectorAll(".card-container")
     );
@@ -64,7 +62,6 @@ const Projects = () => {
 
     const totalMovement = () => container.scrollWidth - window.innerWidth;
 
-    // 1. The Main Horizontal Scroll Animation
     const mainTween = gsap.to(cards, {
       x: () => -(totalMovement() || 0),
       ease: "none",
@@ -78,31 +75,29 @@ const Projects = () => {
       },
     });
 
-    // 2. The "Active & Seen" Logic
     const timelines = cards.map((card) =>
       gsap
         .timeline({
           scrollTrigger: {
             trigger: card,
             containerAnimation: mainTween,
-            start: "left 65%",
-            end: "right 35%",
+            start: "center 85%",
+            end: "center 15%",
             scrub: true,
           },
         })
         .fromTo(
           card,
-          { scale: 0.7, opacity: 0.3, filter: "blur(10px)" },
-          { scale: 1.1, opacity: 1, filter: "blur(0px)", duration: 1 }
+          { scale: 0.8, opacity: 0.3, filter: "blur(5px)" },
+          { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1 }
         )
         .to(
           card,
-          { scale: 0.7, opacity: 0.3, filter: "blur(10px)", duration: 1 },
+          { scale: 0.8, opacity: 0.3, filter: "blur(5px)", duration: 1 },
           "+=0.5"
         )
     );
 
-    // Cleanup on unmount
     return () => {
       timelines.forEach((tl) => tl.kill());
       mainTween.kill();
@@ -114,48 +109,50 @@ const Projects = () => {
     <section
       id="project"
       ref={projectRef}
-      className="bg-neutral-50 h-screen w-full overflow-hidden"
+      className="h-screen w-full overflow-hidden relative z-10"
     >
-      <div className="h-8 mt-[70px] flex items-center justify-center">
-        <h2 className="text-4xl font-['Pacifico'] font-light">Projects</h2>
+      <div className="h-24 mt-[70px] flex items-center justify-center">
+        <h2 className="text-4xl md:text-5xl font-bold text-white font-heading">
+          <span className="gradient-text pb-2">Projects</span>
+        </h2>
       </div>
 
-      <div className="h-[70vh] mt-8 flex items-center">
+      <div className="h-[70vh] flex items-center">
         <div
           ref={projectContainerRef}
-          className="flex flex-row gap-12 items-center px-[35vw]"
+          className="flex flex-row gap-6 md:gap-12 items-center px-[10vw] md:px-[35vw]"
         >
           {projectsDetails.map((slide) => (
             <div
               key={slide.id}
-              className="card-container w-[12rem] sm:w-[15rem] md:w-[20rem] lg:w-[25rem] flex-shrink-0"
+              className="card-container w-[80vw] sm:w-[20rem] md:w-[24rem] lg:w-[28rem] flex-shrink-0"
             >
-              <div className="w-full bg-white rounded-[2.5rem] px-6 shadow-[0_20px_50px_rgba(0,0,0,0.1)] text-center">
+              <div className="w-full glass rounded-[2.5rem] p-6 shadow-2xl text-center relative overflow-hidden group">
+                <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
                 <img
                   src={slide.img}
                   alt="Slide"
-                  className="w-full aspect-video object-cover rounded-[1.5rem] mb-6"
+                  className="w-full aspect-video object-cover rounded-[1.5rem] mb-6 relative z-10"
                 />
 
-                <div className="space-y-2">
-                  {/* Project Title */}
-                  <h2 className="text-2xl font-bold text-gray-900 leading-tight">
+                <div className="space-y-3 relative z-10">
+                  <h3 className="text-2xl font-bold text-white leading-tight">
                     Tic Tac Toe Game
-                  </h2>
-                  {/* Project Description */}
-                  <p className="text-gray-500 text-sm leading-relaxed max-w-[250px] mx-auto">
+                  </h3>
+                  <p className="text-gray-400 text-sm leading-relaxed max-w-[250px] mx-auto">
                     A classic Tic Tac Toe game built with React, featuring a
                     sleek design and interactive gameplay.
                   </p>
-                  <div className="pb-4">
-                    <button className="cursor-pointer mt-4 px-4 py-2 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition">
-                      <i className="ri-arrow-right-up-line"></i>
+                  <div className="pt-2 pb-2 flex justify-center gap-4">
+                    <button className="flex items-center justify-center w-10 h-10 bg-blue-600/80 hover:bg-blue-500 text-white rounded-full transition-colors backdrop-blur-md">
+                      <i className="ri-arrow-right-up-line text-lg"></i>
                     </button>
-                    <button className="cursor-pointer mt-4 ml-4 px-4 py-2 bg-gray-300 text-gray-700 rounded-full hover:bg-gray-400 transition">
-                      <i className="ri-github-line"></i>
+                    <button className="flex items-center justify-center w-10 h-10 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors backdrop-blur-md border border-white/10">
+                      <i className="ri-github-line text-lg"></i>
                     </button>
-                    <button className="cursor-pointer mt-4 ml-4 px-4 py-2 bg-green-600 text-white rounded-full hover:bg-green-700 transition">
-                      <i className="ri-eye-line"></i>
+                    <button className="flex items-center justify-center w-10 h-10 bg-purple-600/80 hover:bg-purple-500 text-white rounded-full transition-colors backdrop-blur-md">
+                      <i className="ri-eye-line text-lg"></i>
                     </button>
                   </div>
                 </div>
