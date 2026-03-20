@@ -1,19 +1,29 @@
 import { useEffect, useRef } from "react";
+import { useLocation } from "react-router-dom";
 import gsap from "gsap";
 
 const CustomCursor = () => {
   const cursorRef = useRef(null);
   const followerRef = useRef(null);
   const isVisible = useRef(false);
+  const location = useLocation();
 
   useEffect(() => {
     // Check if the device is touch-capable
     if (window.matchMedia("(pointer: coarse)").matches) return;
 
-    document.body.classList.add("has-custom-cursor");
-
     const cursor = cursorRef.current;
     const follower = followerRef.current;
+
+    // Disabling the custom cursor in resume page 
+    if (location.pathname === "/resume") {
+      document.body.classList.remove("has-custom-cursor");
+      gsap.to([cursor, follower], { opacity: 0, duration: 0.3 });
+      isVisible.current = false;
+      return;
+    }
+
+    document.body.classList.add("has-custom-cursor");
 
     // Physically place the cursors far off-screen initially so they are completely out of view!
     gsap.set([cursor, follower], { x: -100, y: -100, opacity: 0 });
@@ -58,7 +68,7 @@ const CustomCursor = () => {
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseover", handleMouseOver);
     };
-  }, []);
+  }, [location.pathname]);
 
   return (
     <>
