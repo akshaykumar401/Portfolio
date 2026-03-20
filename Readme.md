@@ -4,8 +4,8 @@
   <h1>🌐 Akshay Kumar | Full Stack Developer Portfolio</h1>
 
   ![GitHub repo size](https://img.shields.io/github/repo-size/akshaykumar401/Portfolio)
-  ![GitHub stars](https://img.shields.io/github/stars/akshaykumar401/Portfolio?style=social)
-  ![GitHub forks](https://img.shields.io/github/forks/akshaykumar401/Portfolio?style=social)
+  ![GitHub stars](https://img.shields.io/github/stars/akshaykumar401/Portfolio?style=flat)
+  ![GitHub forks](https://img.shields.io/github/forks/akshaykumar401/Portfolio?style=flat)
   ![License](https://img.shields.io/badge/license-MIT-green)
   
   <br />
