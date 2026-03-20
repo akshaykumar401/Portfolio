@@ -106,7 +106,11 @@ const MyDocument = () => (
       <View style={styles.header}>
         <View>
           <Text style={styles.name}>Akshay Kumar</Text>
-          <Text style={styles.subtext}>Portfolio: xyz.com</Text>
+          <Text style={styles.subtext}>Portfolio:
+            <Link style={{color: 'black', textDecoration: 'none'}} href="https://akshay-kumar-two.vercel.app/">
+              https://akshay-kumar-two.vercel.app/
+            </Link>
+          </Text>
           <Text style={styles.subtext}>
             Github:{" "}
             <Link style={{color: 'black', textDecoration: 'none'}} href="https://github.com/akshaykumar401">

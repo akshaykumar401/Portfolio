@@ -1,7 +1,12 @@
 import React, { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Link } from "react-router-dom";
 import 'remixicon/fonts/remixicon.css'
+import ChatBot from "../../assets/images/Chat Bot.png";
+import TicTacToe from "../../assets/images/Tic Tac Toe.png";
+import Khabri from "../../assets/images/Khabri.png";
+import Calculator from "../../assets/images/Calculator.png";
 
 const Projects = () => {
   const projectRef = useRef(null);
@@ -10,39 +15,39 @@ const Projects = () => {
   const projectsDetails = [
     {
       id: 1,
-      title: "What happened in Thailand?",
-      img: "https://picsum.photos/id/10/800/450",
-      github: "",
-      live: "",
-      description:"",
-      techStack:[""],
+      title: "Chat Bot",
+      img: ChatBot,
+      github: "https://github.com/akshaykumar401/Chat-Bot.",
+      live: "https://akshaykumar401.github.io/Chat-Bot./",
+      description: "A responsive chatbot website with a modern user interface. It uses Gemini API to provide intelligent responses to user queries. The project features a clean design, smooth animations, and an intuitive user experience.",
+      techStack: ['HTML', 'CSS', 'JavaScript', 'API', 'Node',],
     },
     {
       id: 2,
-      title: "Exploring the Springs",
-      img: "https://picsum.photos/id/11/800/450",
-      github: "",
-      live: "",
-      description:"",
-      techStack:[""],
+      title: "Tic Tac Toe",
+      img: TicTacToe,
+      github: "https://github.com/akshaykumar401/tic-tac-toe",
+      live: "https://tic-tac-toe-t6yk.onrender.com/",
+      description: "A responsive tic tac toe website with a modern user interface. It uses Flask-SocketIO to provide real-time game experience. The project features a clean design, smooth animations, and an intuitive user experience.",
+      techStack: ['Python', 'Flask', 'Tailwind CSS', 'Flask-SocketIO', 'JavaScript'],
     },
     {
       id: 3,
-      title: "Manatee Coexistence",
-      img: "https://picsum.photos/id/12/800/450",
-      github: "",
-      live: "",
-      description:"",
-      techStack:[""],
+      title: "Khabri",
+      img: Khabri,
+      github: "https://github.com/akshaykumar401/khabri-web",
+      live: "https://khabri-web.vercel.app/",
+      description: "A responsive news website with a modern user interface. It uses Express to provide real-time news experience. The project features a clean design, smooth animations, and an intuitive user experience.",
+      techStack: ['React', 'Tailwind CSS', 'Express', 'MongoDB', 'Node'],
     },
     {
       id: 4,
       title: "Wildlife Wonders",
-      img: "https://picsum.photos/id/13/800/450",
-      github: "",
-      live: "",
-      description:"",
-      techStack:[""],
+      img: Calculator,
+      github: "https://github.com/akshaykumar401/web-claculator",
+      live: "https://akshaykumar401.github.io/web-claculator/",
+      description: "A responsive calculator website with a modern user interface. It uses JavaScript to provide real-time calculation experience. The project features a clean design, smooth animations, and an intuitive user experience.",
+      techStack: ['HTML', "CSS", "JavaScript"],
     },
   ];
 
@@ -70,7 +75,7 @@ const Projects = () => {
         pin: true,
         start: "top top",
         end: () => `+=${Math.max(0, totalMovement())}`,
-        snap: 1 / ( cards.length - 1),
+        snap: 1 / (cards.length - 1),
         scrub: true,
       },
     });
@@ -113,14 +118,14 @@ const Projects = () => {
     >
       <div className="h-24 mt-[70px] flex items-center justify-center">
         <h2 className="text-4xl md:text-5xl font-bold text-white font-heading">
-          <span className="gradient-text pb-2">Projects</span>
+          <span className="gradient-text pb-1">Projects</span>
         </h2>
       </div>
 
       <div className="h-[70vh] flex items-center">
         <div
           ref={projectContainerRef}
-          className="flex flex-row gap-6 md:gap-12 items-center px-[10vw] md:px-[35vw]"
+          className="flex flex-row gap-4 md:gap-12 items-center px-[10vw] md:px-[35vw]"
         >
           {projectsDetails.map((slide) => (
             <div
@@ -129,7 +134,7 @@ const Projects = () => {
             >
               <div className="w-full glass rounded-[2.5rem] p-6 shadow-2xl text-center relative overflow-hidden group">
                 <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                
+
                 <img
                   src={slide.img}
                   alt="Slide"
@@ -138,22 +143,35 @@ const Projects = () => {
 
                 <div className="space-y-3 relative z-10">
                   <h3 className="text-2xl font-bold text-white leading-tight">
-                    Tic Tac Toe Game
+                    {slide.title}
                   </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed max-w-[250px] mx-auto">
-                    A classic Tic Tac Toe game built with React, featuring a
-                    sleek design and interactive gameplay.
+                  <p className="text-gray-400 text-sm leading-relaxed max-w-[400px] mx-auto">
+                    {slide.description}
                   </p>
+                  <div className="flex flex-wrap justify-center gap-2">
+                    {slide.techStack.map((tech, index) => (
+                      <span key={index} className="px-3 py-1 bg-white/10 text-white text-xs rounded-full">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                   <div className="pt-2 pb-2 flex justify-center gap-4">
-                    <button className="flex items-center justify-center w-10 h-10 bg-blue-600/80 hover:bg-blue-500 text-white rounded-full transition-colors backdrop-blur-md">
+                    <Link
+                      className="flex items-center justify-center w-30 h-10 bg-blue-600/80 hover:bg-blue-500 text-white rounded-full transition-colors backdrop-blur-md"
+                      target="_blank"
+                      to={slide.live}
+                      title="View Project"
+                    >
                       <i className="ri-arrow-right-up-line text-lg"></i>
-                    </button>
-                    <button className="flex items-center justify-center w-10 h-10 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors backdrop-blur-md border border-white/10">
+                    </Link>
+                    <Link
+                      className="flex items-center justify-center w-30 h-10 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors backdrop-blur-md border border-white/10"
+                      target="_blank"
+                      to={slide.github}
+                      title="View Source Code"
+                    >
                       <i className="ri-github-line text-lg"></i>
-                    </button>
-                    <button className="flex items-center justify-center w-10 h-10 bg-purple-600/80 hover:bg-purple-500 text-white rounded-full transition-colors backdrop-blur-md">
-                      <i className="ri-eye-line text-lg"></i>
-                    </button>
+                    </Link>
                   </div>
                 </div>
               </div>
