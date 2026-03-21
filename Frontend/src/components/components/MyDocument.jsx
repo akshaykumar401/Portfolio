@@ -96,6 +96,32 @@ const styles = StyleSheet.create({
   skillsDescriptionWidth: {
     width: "75%",
   },
+  projectContener: {
+    flexDirection: "column",
+    justifyContent: "flex-start",
+    height: "auto",
+    width: "95%",
+    marginTop: 10,
+    marginHorizontal: "auto",
+  },
+  projectDescription: {
+    fontSize: 12,
+    marginLeft: 55,
+    marginBottom: 5,
+    marginRight: 5,
+  },
+  linkContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "85%",
+    marginHorizontal: "auto",
+  },
+  techStackContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "85%",
+    marginHorizontal: "auto",
+  }
 });
 
 // Create Document Component
@@ -107,13 +133,13 @@ const MyDocument = () => (
         <View>
           <Text style={styles.name}>Akshay Kumar</Text>
           <Text style={styles.subtext}>Portfolio:
-            <Link style={{color: 'black', textDecoration: 'none'}} href="https://akshay-kumar-two.vercel.app/">
+            <Link style={{ color: 'blue', textDecoration: 'none' }} href="https://akshay-kumar-two.vercel.app/">
               https://akshay-kumar-two.vercel.app/
             </Link>
           </Text>
           <Text style={styles.subtext}>
             Github:{" "}
-            <Link style={{color: 'black', textDecoration: 'none'}} href="https://github.com/akshaykumar401">
+            <Link style={{ color: 'blue', textDecoration: 'none' }} href="https://github.com/akshaykumar401">
               https://github.com/akshaykumar401
             </Link>
           </Text>
@@ -122,13 +148,13 @@ const MyDocument = () => (
           <Text style={styles.subtext}>Email: akshaykumar835103@gmail.com</Text>
           <Text style={styles.subtext}>
             Phone:{" "}
-            <Link style={{color: 'black', textDecoration: 'none'}} href="tel:+919546024788">
+            <Link style={{ color: 'black', textDecoration: 'none' }} href="tel:+919546024788">
               +91 9546024788
             </Link>
           </Text>
           <Text style={styles.subtext}>
             LinkedIn:{" "}
-            <Link style={{color: 'black', textDecoration: 'none'}} href="https://www.linkedin.com/in/akshay-kumar-2512b529a">
+            <Link style={{ color: 'blue', textDecoration: 'none' }} href="https://www.linkedin.com/in/akshay-kumar-2512b529a">
               www.linkedin.com/in/akshay-kumar-2512b529a
             </Link>
           </Text>
@@ -236,6 +262,134 @@ const MyDocument = () => (
       <Text style={styles.sectionHeading}>Projects</Text>
       {/* Horizontal Ruler View */}
       <View style={styles.HRLine} />
+      {/* Project 1 */}
+      <View style={styles.projectContener}>
+        <Text style={styles.educationSubtextHeading}>1. Khabri</Text>
+        <Text style={styles.projectDescription}>
+          A responsive news website with a modern user interface. It uses Express to provide real-time news experience. The project features a clean design, smooth animations, and an intuitive user experience.
+        </Text>
+        <View style={styles.techStackContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Tech Stack:{" "}
+            <Text style={{ fontSize: 12, fontWeight: 'normal' }}>MongoDB, Express, React, Node JS, Tailwind CSS</Text>
+          </Text>
+        </View>
+        <View style={styles.linkContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Github Source Code:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://github.com/akshaykumar401/khabri-web"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Live Website:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://khabri-web.vercel.app/"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+        </View>
+      </View>
+      {/* Project 2 */}
+      <View style={styles.projectContener}>
+        <Text style={styles.educationSubtextHeading}>2. Calculator</Text>
+        <Text style={styles.projectDescription}>
+          A responsive calculator website with a modern user interface. It uses JavaScript to provide real-time calculation experience. The project features a clean design, smooth animations, and an intuitive user experience.
+        </Text>
+        <View style={styles.techStackContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Tech Stack:{" "}
+            <Text style={{ fontSize: 12, fontWeight: 'normal' }}>HTML, CSS, JavaScript</Text>
+          </Text>
+        </View>
+        <View style={styles.linkContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Github Source Code:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://github.com/akshaykumar401/web-claculator"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Live Website:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://akshaykumar401.github.io/web-claculator/"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+        </View>
+      </View>
+      {/* Project 3 */}
+      <View style={styles.projectContener}>
+        <Text style={styles.educationSubtextHeading}>3. Chat Bot</Text>
+        <Text style={styles.projectDescription}>
+          A responsive chatbot website with a modern user interface. It uses Gemini API to provide intelligent responses to user queries. The project features a clean design, smooth animations, and an intuitive user experience.
+        </Text>
+        <View style={styles.techStackContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Tech Stack:{" "}
+            <Text style={{ fontSize: 12, fontWeight: 'normal' }}>HTML, CSS, JavaScript, Gemini API, GSAP, Node JS</Text>
+          </Text>
+        </View>
+        <View style={styles.linkContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Github Source Code:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://github.com/akshaykumar401/Chat-Bot."
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Live Website:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://akshaykumar401.github.io/Chat-Bot./"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+        </View>
+      </View>
+      {/* Project 4 */}
+      <View style={styles.projectContener}>
+        <Text style={styles.educationSubtextHeading}>4. Tic Tac Toe</Text>
+        <Text style={styles.projectDescription}>
+          A responsive tic tac toe website with a modern user interface. It uses Flask-SocketIO to provide real-time game experience. The project features a clean design, smooth animations, and an intuitive user experience.
+        </Text>
+        <View style={styles.techStackContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Tech Stack:{" "}
+            <Text style={{ fontSize: 12, fontWeight: 'normal' }}>Python-Flask, HTML, Tailwind CSS, JavaScript, Flask-SocketIO</Text>
+          </Text>
+        </View>
+        <View style={styles.linkContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Github Source Code:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://github.com/akshaykumar401/tic-tac-toe"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Live Website:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://tic-tac-toe-t6yk.onrender.com/"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+        </View>
+      </View>
     </Page>
   </Document>
 );

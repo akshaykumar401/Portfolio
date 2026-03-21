@@ -42,7 +42,7 @@ const Projects = () => {
     },
     {
       id: 4,
-      title: "Wildlife Wonders",
+      title: "Calculator",
       img: Calculator,
       github: "https://github.com/akshaykumar401/web-claculator",
       live: "https://akshaykumar401.github.io/web-claculator/",
