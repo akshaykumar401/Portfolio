@@ -390,6 +390,38 @@ const MyDocument = () => (
           </Text>
         </View>
       </View>
+      {/* Project 5 */}
+      <View style={styles.projectContener}>
+        <Text style={styles.educationSubtextHeading}>5. Lio.</Text>
+        <Text style={styles.projectDescription}>
+          A full-stack URL shortener with click tracking, custom aliases, and user authentication.
+        </Text>
+        <View style={styles.techStackContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Tech Stack:{" "}
+            <Text style={{ fontSize: 12, fontWeight: 'normal' }}>React, jwt, express, typescript, mongodb, mongoose, tailwind css, redux-toolkit</Text>
+          </Text>
+        </View>
+        <View style={styles.linkContainer}>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Github Source Code:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://github.com/akshaykumar401/Lio"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+          <Text style={{ fontSize: 12, fontWeight: 'bold' }}>Live Website:{" "}
+            <Link
+              style={{ color: 'blue', textDecoration: 'none', fontSize: 12, fontWeight: 'normal' }}
+              href="https://lio-orcin.vercel.app/"
+              target="_blank"
+            >
+              Link
+            </Link>
+          </Text>
+        </View>
+      </View>
     </Page>
   </Document>
 );

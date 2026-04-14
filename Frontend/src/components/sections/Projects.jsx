@@ -7,6 +7,7 @@ import ChatBot from "../../assets/images/Chat Bot.png";
 import TicTacToe from "../../assets/images/Tic Tac Toe.png";
 import Khabri from "../../assets/images/Khabri.png";
 import Calculator from "../../assets/images/Calculator.png";
+import Lio from "../../assets/images/Lio.png";
 
 const Projects = () => {
   const projectRef = useRef(null);
@@ -48,6 +49,15 @@ const Projects = () => {
       live: "https://akshaykumar401.github.io/web-claculator/",
       description: "A responsive calculator website with a modern user interface. It uses JavaScript to provide real-time calculation experience. The project features a clean design, smooth animations, and an intuitive user experience.",
       techStack: ['HTML', "CSS", "JavaScript"],
+    },
+    {
+      id: 5,
+      title: "Lio.",
+      img: Lio,
+      github: "https://github.com/akshaykumar401/Lio",
+      live: "https://lio-orcin.vercel.app/",
+      description: "A full-stack URL shortener with click tracking, custom aliases, and user authentication.",
+      techStack: ['React', 'jwt', 'express', 'typescript', 'mongodb', 'tailwind css', 'redux-toolkit'],
     },
   ];
 

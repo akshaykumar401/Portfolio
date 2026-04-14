@@ -37,7 +37,7 @@ def send_mail():
   
   msg = Message(
     'Contact US from Portfolio',   # Subject
-    recipients=[os.getenv('MAIL_USERNAME')],
+    recipients=[os.getenv('MAIL_RECIPIENT')],
     html=f'''<body
   style="
     margin: 0;
