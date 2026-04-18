@@ -3,6 +3,10 @@
     {
       "source": "/api/:path*",
       "destination": "https://portfolio-bice-gamma-43.vercel.app/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
     }
   ]
 }
