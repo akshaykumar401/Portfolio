@@ -129,13 +129,13 @@ const Navbar = () => {
   return (
     <div
       ref={navbarRef}
-      className="w-full fixed top-0 h-20 px-6 md:px-12 flex items-center justify-between z-[100] glass border-b border-white/5 transition-colors duration-300"
+      className="w-full fixed top-0 h-20 px-6 md:px-12 flex items-center justify-between z-[100] glass border-b border-black/5 transition-colors duration-300"
     >
       <h1
         ref={headingRef}
-        className="text-2xl font-bold text-white font-heading tracking-tight"
+        className="text-2xl font-bold text-black font-heading tracking-tight uppercase"
       >
-        <span className="gradient-text">Akshay</span> Kumar
+        <span className="text-[#00b8b8]">Akshay</span> Kumar
       </h1>
 
       {/* for desktop only */}
@@ -144,10 +144,10 @@ const Navbar = () => {
           <div key={section} className="desktopButton h-full flex items-center">
             <button
               onClick={() => handleNavigation(section)}
-              className="text-gray-300 hover:text-blue-400 capitalize duration-300 transition-colors cursor-pointer text-base font-medium relative group"
+              className="text-zinc-600 hover:text-[#00b8b8] capitalize duration-300 transition-colors cursor-pointer text-sm font-mono font-bold tracking-widest relative group"
             >
               {section === "contect" ? "Contact" : section === "hero" ? "Home" : section}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all duration-300 group-hover:w-full"></span>
+              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-[#00b8b8] transition-all duration-300 group-hover:w-full"></span>
             </button>
           </div>
         ))}
@@ -155,7 +155,7 @@ const Navbar = () => {
 
       {/* for mobile only */}
       <button
-        className="lg:hidden text-2xl cursor-pointer rounded-full text-white hover:text-blue-400 transition-colors h-10 w-10 flex items-center justify-center bg-white/5 border border-white/10"
+        className="lg:hidden text-2xl cursor-pointer rounded-full text-black hover:text-[#00b8b8] transition-colors h-10 w-10 flex items-center justify-center bg-black/5 border border-black/10"
         ref={moreButton}
         onClick={openMobileNavbar}
       >
@@ -164,13 +164,13 @@ const Navbar = () => {
 
       <nav
         ref={mobileNavbarRef}
-        className="lg:hidden flex bg-[#0a0a0a]/95 backdrop-blur-2xl border-l border-white/10 h-screen fixed w-[70%] sm:w-[50%] right-0 top-0 px-8 flex-col items-start justify-center gap-10 shadow-2xl z-[101]"
+        className="lg:hidden flex bg-white/95 backdrop-blur-2xl border-l border-black/10 h-screen fixed w-[70%] sm:w-[50%] right-0 top-0 px-8 flex-col items-start justify-center gap-10 shadow-2xl z-[101]"
       >
         {["hero", "about", "skill", "project", "contect"].map((section) => (
           <div key={section} className="w-full mobileButton">
             <button
               onClick={() => handleNavigation(section)}
-              className="text-white hover:text-blue-400 capitalize transition-colors duration-300 cursor-pointer text-4xl font-heading font-semibold text-left w-full"
+              className="text-black hover:text-[#00b8b8] capitalize transition-colors duration-300 cursor-pointer text-2xl font-mono font-bold tracking-widest text-left w-full"
             >
               {section === "contect" ? "Contact" : section === "hero" ? "Home" : section}
             </button>
@@ -178,7 +178,7 @@ const Navbar = () => {
         ))}
 
         <button
-          className="absolute top-6 right-6 text-2xl cursor-pointer rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors border border-white/10 h-10 w-10 flex items-center justify-center mobileButton"
+          className="absolute top-6 right-6 text-2xl cursor-pointer rounded-full bg-black/5 hover:bg-black/10 text-black transition-colors border border-black/10 h-10 w-10 flex items-center justify-center mobileButton"
           onClick={closeMobileNavbar}
         >
           <i className="ri-close-line"></i>

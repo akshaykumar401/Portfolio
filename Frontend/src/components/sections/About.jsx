@@ -41,19 +41,30 @@ const About = () => {
       ref={aboutRef}
       className="flex w-full min-h-[60vh] flex-col items-center justify-center py-20 relative z-10"
     >
-      <div className="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-gray-700 to-transparent opacity-50"></div>
+      <div className="absolute top-0 w-full h-px bg-gradient-to-r from-transparent via-black/10 to-transparent"></div>
       
-      <h2 ref={aboutHeaderRef} className="text-4xl md:text-5xl font-bold text-center mb-10 text-white font-heading">
-        <span className="gradient-text pb-2">About</span> Me
-      </h2>
-
-      <div className="max-w-4xl px-8 md:px-12 py-10 glass rounded-3xl text-lg text-center md:text-left shadow-2xl relative overflow-hidden">
-        {/* Subtle inner glow */}
-        <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 to-purple-500 opacity-50"></div>
+      <div className="max-w-6xl w-full px-8 md:px-12 py-12 flex flex-col md:flex-row items-center gap-12 md:gap-20">
         
-        <p ref={aboutParaRef} className="text-gray-300 leading-relaxed font-sans text-lg md:text-xl">
-          I'm someone who loves creating, learning, and exploring new ideas. I enjoy working on projects that let me mix creativity with curiosity, and I’m always looking for ways to grow and improve. Whether I’m experimenting with something new or refining my skills, I try to bring positivity, openness, and genuine enthusiasm into everything I do. I love connecting with people, sharing ideas, and building things that feel meaningful—and I’m excited to keep learning and creating along the way.
-        </p>
+        <div className="w-full md:w-1/2 flex flex-col justify-center text-center md:text-left">
+          <h2 ref={aboutHeaderRef} className="text-4xl md:text-5xl lg:text-6xl font-bold mb-8 text-black uppercase tracking-tighter leading-[1.1]">
+            Precision <br/>
+            <span className="text-[#00b8b8]">Meets</span> <br/>
+            Creativity
+          </h2>
+          
+          <p ref={aboutParaRef} className="text-zinc-600 leading-relaxed font-sans text-sm md:text-base">
+            I am a passionate software engineer with a strong foundation in full-stack development and a drive to build scalable, user-centric applications. I thrive in dynamic environments where I can tackle complex technical challenges, optimize performance, and deliver high-quality code. <br/><br/>
+            With an eye for clean architecture and modern design patterns, I continuously explore emerging technologies to refine my craft and contribute to impactful projects.
+          </p>
+        </div>
+
+        <div className="w-full md:w-1/2 flex justify-center md:justify-end">
+          <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-black/10 shadow-[0_20px_40px_rgba(0,0,0,0.05)] bg-[#fafafa]">
+             {/* Using a placeholder since I don't have access to the exact profile image here, but I can use an img tag and import it */}
+             <img src="/src/assets/images/Profile.jpeg" alt="Akshay Profile" className="w-full h-full object-cover filter grayscale-[100%] hover:grayscale-0 transition-all duration-700" />
+          </div>
+        </div>
+
       </div>
     </section>
   );

@@ -12,6 +12,8 @@ import Lio from "../../assets/images/Lio.png";
 const Projects = () => {
   const projectRef = useRef(null);
   const projectContainerRef = useRef(null);
+  const projectHeaderRef = useRef(null);
+  const projectGridRef = useRef(null);
 
   const projectsDetails = [
     {
@@ -75,112 +77,90 @@ const Projects = () => {
     );
     if (!cards.length) return;
 
-    const totalMovement = () => container.scrollWidth - window.innerWidth;
-
-    const mainTween = gsap.to(cards, {
-      x: () => -(totalMovement() || 0),
-      ease: "none",
-      scrollTrigger: {
-        trigger: section,
-        pin: true,
-        start: "top top",
-        end: () => `+=${Math.max(0, totalMovement())}`,
-        snap: 1 / (cards.length - 1),
-        scrub: true,
-      },
-    });
-
+    // Simple fade-up animation for cards as they scroll into view
     const timelines = cards.map((card) =>
-      gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: mainTween,
-            start: "center 85%",
-            end: "center 15%",
-            scrub: true,
-          },
-        })
-        .fromTo(
-          card,
-          { scale: 0.8, opacity: 0.3, filter: "blur(5px)" },
-          { scale: 1, opacity: 1, filter: "blur(0px)", duration: 1 }
-        )
-        .to(
-          card,
-          { scale: 0.8, opacity: 0.3, filter: "blur(5px)", duration: 1 },
-          "+=0.5"
-        )
+      gsap.from(card, {
+        opacity: 0,
+        y: 50,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: card,
+          start: "top 85%",
+        },
+      })
     );
 
     return () => {
       timelines.forEach((tl) => tl.kill());
-      mainTween.kill();
       ScrollTrigger.getAll().forEach((st) => st.kill());
     };
   }, []);
 
   return (
     <section
-      id="project"
       ref={projectRef}
-      className="h-screen w-full overflow-hidden relative z-10"
+      className="flex w-full min-h-screen flex-col items-center justify-start py-20 relative z-10"
+      id="project"
     >
-      <div className="h-24 mt-[70px] flex items-center justify-center">
-        <h2 className="text-4xl md:text-5xl font-bold text-white font-heading">
-          <span className="gradient-text pb-1">Projects</span>
+      <div className="w-full max-w-6xl mx-auto px-6">
+        <h2
+          ref={projectHeaderRef}
+          className="text-xl md:text-2xl font-mono font-bold text-black uppercase tracking-widest mb-16 flex items-center"
+        >
+          <span className="text-[#00b8b8] mr-3">/</span> SELECTED WORKS
         </h2>
-      </div>
 
-      <div className="h-[70vh] flex items-center">
         <div
-          ref={projectContainerRef}
-          className="flex flex-row gap-4 md:gap-12 items-center px-[10vw] md:px-[35vw]"
+          ref={projectGridRef}
+          className="grid grid-cols-1 md:grid-cols-2 gap-10 md:gap-16 w-full"
         >
           {projectsDetails.map((slide) => (
             <div
               key={slide.id}
-              className="card-container w-[80vw] sm:w-[20rem] md:w-[24rem] lg:w-[28rem] flex-shrink-0"
+              className="card-container w-full"
             >
-              <div className="w-full glass rounded-[2.5rem] p-6 shadow-2xl text-center relative overflow-hidden group">
-                <div className="absolute inset-0 bg-gradient-to-tr from-blue-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="w-full h-full bg-white rounded-xl text-left relative overflow-hidden group hover:shadow-[0_20px_40px_rgba(0,0,0,0.06)] transition-all duration-500 flex flex-col border border-black/5">
 
-                <img
-                  src={slide.img}
-                  alt="Slide"
-                  className="w-full aspect-video object-cover rounded-[1.5rem] mb-6 relative z-10"
-                />
+                <div className="overflow-hidden relative z-10 bg-black">
+                  <img
+                    src={slide.img}
+                    alt="Slide"
+                    className="w-full aspect-[4/3] object-cover transform transition-transform duration-700 group-hover:scale-105 filter grayscale-[80%] group-hover:grayscale-0 opacity-90 group-hover:opacity-100"
+                  />
+                  <div className="absolute bottom-4 left-4 bg-black/80 backdrop-blur-md px-3 py-1.5 border border-white/10">
+                    <span className="text-xs font-mono text-white tracking-widest uppercase">{slide.title}</span>
+                  </div>
+                </div>
 
-                <div className="space-y-3 relative z-10">
-                  <h3 className="text-2xl font-bold text-white leading-tight">
-                    {slide.title}
-                  </h3>
-                  <p className="text-gray-400 text-sm leading-relaxed max-w-[400px] mx-auto">
+                <div className="p-6 md:p-8 space-y-4 relative z-10 flex-grow flex flex-col">
+                  <p className="text-zinc-600 text-sm font-sans leading-relaxed flex-grow">
                     {slide.description}
                   </p>
-                  <div className="flex flex-wrap justify-center gap-2">
+                  <div className="flex flex-wrap gap-2 pt-2">
                     {slide.techStack.map((tech, index) => (
-                      <span key={index} className="px-3 py-1 bg-white/10 text-white text-xs rounded-full">
-                        {tech}
+                      <span key={index} className="text-[#00b8b8] text-[10px] font-mono uppercase tracking-wider">
+                        {tech} {index < slide.techStack.length - 1 && "/"}
                       </span>
                     ))}
                   </div>
-                  <div className="pt-2 pb-2 flex justify-center gap-4">
+                  <div className="pt-6 flex gap-4">
                     <Link
-                      className="flex items-center justify-center w-30 h-10 bg-blue-600/80 hover:bg-blue-500 text-white rounded-full transition-colors backdrop-blur-md"
+                      className="flex items-center justify-center px-5 h-10 bg-[#008080] hover:bg-[#006666] text-white transition-all hover:scale-105 font-mono text-xs uppercase tracking-wider shadow-[0_4px_14px_rgba(0,128,128,0.3)]"
                       target="_blank"
                       to={slide.live}
-                      title="View Project"
+                      title="View Live"
                     >
-                      <i className="ri-arrow-right-up-line text-lg"></i>
+                      <span className="mr-2">Live Demo</span>
+                      <i className="ri-arrow-right-up-line text-sm"></i>
                     </Link>
                     <Link
-                      className="flex items-center justify-center w-30 h-10 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors backdrop-blur-md border border-white/10"
+                      className="flex items-center justify-center w-10 h-10 bg-transparent text-zinc-500 border border-zinc-200 transition-all hover:bg-zinc-100 hover:text-black hover:scale-105"
                       target="_blank"
                       to={slide.github}
-                      title="View Source Code"
+                      title="Source Code"
                     >
-                      <i className="ri-github-line text-lg"></i>
+                      <i className="ri-github-line text-sm"></i>
                     </Link>
                   </div>
                 </div>

@@ -1,151 +1,73 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
-import profilePhoto from "../../assets/images/Profile.jpeg";
+import 'remixicon/fonts/remixicon.css';
 
 const Hero = () => {
   const heroRef = useRef(null);
-  const devSkillDisplayRef = useRef(null);
-
   const h2HeadingRef = useRef(null);
-  const h3HeadingRef = useRef(null);
   const paraRef = useRef(null);
   const buttonRef = useRef(null);
-  const imgRef = useRef(null);
-
-  const [count, setCount] = useState(0);
-  const [displayedSkill, setDisplayedSkill] = useState("");
-
-  const devSkills = [
-    "Software Engineer",
-    "Full Stack Developer",
-    "Creative Coder",
-    "UI/UX Enthusiast",
-    "Problem Solver",
-  ];
-
-  const setSkillByIndex = (idx) => {
-    const clusteredText = devSkills[idx]
-      .split("")
-      .map((ch) => `<span class="devSkillChar inline-block">${ch === " " ? "&nbsp;" : ch}</span>`)
-      .join("");
-    setDisplayedSkill(clusteredText);
-  };
-
-  useEffect(() => {
-    setSkillByIndex(0);
-    heroRef.current = heroRef.current || {};
-
-    heroRef.current.skillTicker = setInterval(() => {
-      setCount((prev) => {
-        const next = prev < devSkills.length - 1 ? prev + 1 : 0;
-        setSkillByIndex(next);
-        return next;
-      });
-    }, 4000);
-
-    return () => {
-      if (heroRef.current?.skillTicker) {
-        clearInterval(heroRef.current.skillTicker);
-        heroRef.current.skillTicker = null;
-      }
-    };
-  }, []);
 
   useEffect(() => {
     let herotl = gsap.timeline();
 
     const elementsToAnimate = [
       h2HeadingRef.current,
-      h3HeadingRef.current,
       paraRef.current,
       buttonRef.current,
     ];
 
-    if (window.innerWidth <= 768) {
-      herotl.fromTo(imgRef.current,
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, delay: 0.5, ease: "power3.out", clearProps: "transform" }
-      );
-      herotl.fromTo(elementsToAnimate,
-        { y: 50, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, ease: "power3.out", stagger: 0.15, clearProps: "transform" }
-      );
-    } else {
-      herotl.fromTo(elementsToAnimate,
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.8, delay: 0.2, ease: "power3.out", stagger: 0.2, clearProps: "transform" }
-      );
-      herotl.fromTo(imgRef.current,
-        { x: 50, opacity: 0 },
-        { x: 0, opacity: 1, duration: 1, ease: "power3.out", clearProps: "transform" }, "-=0.6"
-      );
-    }
-  }, []);
-
-  useEffect(() => {
-    if (!displayedSkill) return;
-    gsap.fromTo(
-      ".devSkillChar",
-      { y: 20, opacity: 0, filter: "blur(10px)" },
-      {
-        y: 0,
-        opacity: 1,
-        filter: "blur(0px)",
-        duration: 0.4,
-        stagger: 0.03,
-        ease: "power3.out",
-        overwrite: "auto"
-      }
+    herotl.fromTo(elementsToAnimate,
+      { y: 40, opacity: 0 },
+      { y: 0, opacity: 1, duration: 1, delay: 0.2, ease: "power4.out", stagger: 0.1, clearProps: "transform" }
     );
-  }, [displayedSkill]);
+  }, []);
 
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="flex min-h-[90vh] w-full flex-col-reverse lg:flex-row items-center justify-between px-6 lg:px-20 max-w-7xl mx-auto"
+      className="flex min-h-screen w-full flex-col items-center justify-center px-6 max-w-5xl mx-auto relative z-10"
     >
-      <div className="flex flex-col items-center lg:items-start text-center lg:text-left mt-20 z-10 lg:w-1/2">
-        <h2 ref={h2HeadingRef} className="text-5xl md:text-7xl font-bold tracking-tight mb-4">
-          Hi, I'm <br />
-          <span className="gradient-text font-extrabold pb-2 inline-block">Akshay Kumar</span>
-        </h2>
-
-        <h3 ref={h3HeadingRef} className="text-2xl md:text-3xl font-medium mb-6 text-gray-300 h-[40px] flex items-center justify-center md:justify-start">
-          <span className="mr-2">I am a</span>
-          <span ref={devSkillDisplayRef} className="text-blue-400 font-semibold inline-flex relative overflow-hidden">
-            {displayedSkill && (
-              <span dangerouslySetInnerHTML={{ __html: displayedSkill }} />
-            )}
-          </span>
-        </h3>
-
-        <p ref={paraRef} className="text-lg md:text-xl text-gray-400 max-w-lg mb-10 leading-relaxed">
-          I'm a software engineer dedicated to building clean, efficient, and
-          intuitive digital products. I love turning complex problems into
-          elegant solutions through thoughtful code and modern technologies.
-        </p>
-
-        <Link
-          ref={buttonRef}
-          to="/resume"
-          className="inline-flex items-center justify-center px-8 py-4 text-base font-semibold text-white transition-all duration-300 bg-blue-600 rounded-full hover:bg-blue-500 shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_30px_rgba(59,130,246,0.6)] hover:-translate-y-1"
-        >
-          Download Resume
-        </Link>
+      {/* Architectural Background Pattern */}
+      <div className="absolute inset-0 w-full h-full pointer-events-none z-[-1]"
+        style={{
+          backgroundImage: 'linear-gradient(to right, rgba(0,184,184,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,184,184,0.1) 1px, transparent 1px)',
+          backgroundSize: '3rem 3rem',
+          maskImage: 'radial-gradient(circle at center, black 10%, transparent 60%)',
+          WebkitMaskImage: 'radial-gradient(circle at center, black 10%, transparent 60%)'
+        }}>
       </div>
 
-      <div className="relative z-10 w-full md:w-1/2 flex justify-center pt-25 ">
-        <div ref={imgRef} className="relative group">
-          <div className="absolute -inset-1 bg-gradient-to-r from-blue-600 to-purple-600 rounded-[2rem] blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
-          <div className="relative h-64 w-64 md:h-[400px] md:w-[400px] rounded-[2rem] overflow-hidden glass p-2">
-            <img
-              src={profilePhoto}
-              alt="Akshay Kumar"
-              className="w-full h-full object-cover rounded-[1.5rem]"
-            />
-          </div>
+      <div className="flex flex-col items-center text-center z-10 w-full pt-10">
+        <h2 ref={h2HeadingRef} className="text-5xl md:text-7xl lg:text-[6rem] font-bold tracking-tighter mb-4 text-black uppercase leading-[1.1]">
+          Crafting Digital <br />
+          <span className="text-[#00b8b8] pb-2 inline-block relative">
+            Architecture
+            <span className="absolute bottom-1 left-0 w-full h-2 bg-[#00b8b8]/20 -z-10"></span>
+          </span>
+        </h2>
+
+        <p ref={paraRef} className="text-sm md:text-base font-mono text-zinc-600 max-w-2xl mb-12 uppercase tracking-widest leading-relaxed">
+          A forward-thinking software engineer building high-performance web applications with a focus on absolute perfection in architecture and user experience.
+        </p>
+
+        <div ref={buttonRef} className="flex flex-wrap items-center justify-center gap-4">
+          <Link
+            to="/resume"
+            className="inline-flex items-center justify-center px-8 py-3 text-sm font-mono font-bold text-white uppercase tracking-wider transition-all duration-300 bg-[#008080] hover:bg-[#006666] shadow-[0_4px_14px_rgba(0,128,128,0.4)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.6)]"
+          >
+            Download Resume
+          </Link>
+          <a
+            href="https://github.com/akshaykumar401"
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex items-center justify-center px-6 py-3 text-sm font-mono font-bold text-[#008080] border border-[#008080]/30 bg-[#008080]/5 uppercase tracking-wider transition-all duration-300 hover:bg-[#008080]/10 hover:border-[#008080]"
+          >
+            GitHub
+          </a>
         </div>
       </div>
     </section>

@@ -300,16 +300,17 @@ const Skills = () => {
         end: "top 20%",
       },
     });
-    
-    gsap.to(skillConstantsRef.current, {
-      x: () => -(skillConstantsRef.current.scrollWidth - window.innerWidth + 100),
-      ease: "none",
+
+    // Animate cards fading in
+    gsap.from(skillConstantsRef.current.children, {
+      opacity: 0,
+      y: 40,
+      duration: 0.8,
+      stagger: 0.1,
+      ease: "power3.out",
       scrollTrigger: {
         trigger: skillRef.current,
-        start: "top top",
-        end: "+=2000",
-        scrub: 1,
-        pin: true,
+        start: "top 60%",
       },
     });
 
@@ -321,25 +322,22 @@ const Skills = () => {
   return (
     <section
       ref={skillRef}
-      className="flex w-full h-screen flex-col items-center justify-center overflow-hidden relative z-10"
+      className="flex w-full min-h-screen flex-col items-center justify-start py-20 relative z-10"
       id="skill"
     >
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[100px] pointer-events-none"></div>
-      
-      <h2
-        ref={skillHeaderRef}
-        className="text-4xl md:text-5xl font-bold text-center mb-12 font-heading text-white"
-      >
-        <span className="gradient-text pb-2">My Skills</span>
-      </h2>
-      {/* Wrapper to align the scrolling track to the left instead of centering it */}
-      <div className="w-full flex justify-start pl-6 md:pl-20">
+      <div className="w-full max-w-6xl mx-auto px-6">
+        <h2
+          ref={skillHeaderRef}
+          className="text-xl md:text-2xl font-mono font-bold text-black uppercase tracking-widest mb-16 flex items-center"
+        >
+          <span className="text-[#00b8b8] mr-3">/</span> OUR STACK
+        </h2>
         <div
           ref={skillConstantsRef}
-          className="flex flex-row gap-8 h-auto items-center w-max"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full"
         >
           {skills.map((skill, index) => (
-            <div key={index} className="flex-shrink-0">
+            <div key={index} className="w-full">
               <SkillCard heading={skill.heading} skills={skill.skill} />
             </div>
           ))}

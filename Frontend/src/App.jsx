@@ -13,13 +13,11 @@ const App = () => {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col relative w-full overflow-hidden">
+    <div className="min-h-screen flex flex-col relative w-full bg-white">
       <CustomCursor />
-      {/* Background ambient glow */}
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/20 blur-[120px]"></div>
-        <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-purple-600/20 blur-[120px]"></div>
-      </div>
+      
+      {/* Central top teal architectural glow */}
+      <div className="fixed top-[-20%] left-1/2 -translate-x-1/2 w-[70%] h-[50%] rounded-full bg-[#00b8b8]/[0.03] blur-[100px] pointer-events-none z-0"></div>
       
       <main className="flex-grow w-full z-10 relative">
         <Outlet />
