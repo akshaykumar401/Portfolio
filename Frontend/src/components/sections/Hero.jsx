@@ -11,6 +11,25 @@ const Hero = () => {
   const h2HeadingRef = useRef(null);
   const paraRef = useRef(null);
   const buttonRef = useRef(null);
+  const [modelScale, setModelScale] = useState(1);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth < 640) {
+        setModelScale(1.2); // Mobile (larger scale)
+      } else if (window.innerWidth < 1024) {
+        setModelScale(1.1); // Tablet (larger scale)
+      } else if (window.innerWidth >= 1536) {
+        setModelScale(1.2); // 2K/4K Desktop
+      } else {
+        setModelScale(1); // Standard Desktop
+      }
+    };
+
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
 
   useEffect(() => {
     let herotl = gsap.timeline();
@@ -50,8 +69,8 @@ const Hero = () => {
         ></div>
       </div>
 
-      <div className="flex w-full max-w-7xl mx-auto px-6 pt-10 z-10 h-full items-center">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 w-full items-center">
+      <div className="flex w-full max-w-7xl mx-auto px-6 pt-4 lg:pt-10 z-10 h-full items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-2 md:gap-6 lg:gap-12 w-full items-center">
 
           {/* Left Column: Text */}
           <div className="flex flex-col items-center lg:items-start text-center lg:text-left order-2 lg:order-1">
@@ -86,12 +105,13 @@ const Hero = () => {
           </div>
 
           {/* Right Column: 3D Model */}
-          <div className="w-full h-[40vh] md:h-[50vh] lg:h-[70vh] relative order-1 lg:order-2 flex items-center justify-center">
+          <div className="w-full h-[50vh] md:h-[50vh] lg:h-[70vh] relative order-1 lg:order-2 flex items-center justify-center mt-20 lg:mt-0">
             <Suspense fallback={<div className="w-full h-full flex items-center justify-center font-mono text-sm text-[#00b8b8] uppercase tracking-widest animate-pulse">Initializing 3D Engine...</div>}>
               <ModelViewer
                 modelPath="/models/robot_playground.glb"
-                scale={1}
+                scale={modelScale}
                 position={[0, -0.5, 0]}
+                rotation={[0.1, -0.6, 0]}
                 floatSpeed={2}
                 className="w-full h-full"
               />
