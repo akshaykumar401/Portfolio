@@ -5,7 +5,6 @@ import About from '../components/sections/About.jsx'
 import Projects from '../components/sections/Projects.jsx'
 import Contect from '../components/sections/Contect.jsx'
 import Skills from '../components/sections/Skills.jsx'
-import GuitarStringBar from '../components/components/GuitarStringBar.jsx'
 
 const Home = () => {
   const homeRef = useRef(null)
@@ -21,13 +20,9 @@ const Home = () => {
   return (
     <div ref={homeRef} className='w-full'>
       <Hero />
-      <GuitarStringBar />
       <About />
-      <GuitarStringBar />
       <Skills />
-      <GuitarStringBar />
       <Projects />
-      <GuitarStringBar />
       <Contect />
     </div>
   )

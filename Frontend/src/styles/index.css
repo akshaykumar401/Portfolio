@@ -13,11 +13,9 @@
 html, body {
   margin: 0;
   padding: 0;
-  scroll-behavior: smooth;
   background-color: #fafafa; /* Minimalist off-white background */
   color: #111111; /* Sharp dark text */
   font-family: "Inter", sans-serif;
-  overflow-x: hidden;
 }
 
 body {
@@ -61,4 +59,31 @@ html, body, * {
 body.has-custom-cursor,
 body.has-custom-cursor * {
   cursor: none !important;
+}
+
+@keyframes grid-pan {
+  0% { transform: translateY(0) translateX(0); }
+  100% { transform: translateY(-4rem) translateX(-4rem); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+@keyframes float-delayed {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(30px) scale(0.95); }
+}
+
+@layer utilities {
+  .animate-grid-pan {
+    animation: grid-pan 15s linear infinite;
+  }
+  .animate-float-slow {
+    animation: float-slow 8s ease-in-out infinite;
+  }
+  .animate-float-delayed {
+    animation: float-delayed 12s ease-in-out infinite reverse;
+  }
 }

@@ -10,10 +10,12 @@ const App = () => {
       duration: 1.5,
       ease: "power2.out",
     });
+    // Native smooth scroll to top instead of missing GSAP plugin
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col relative w-full bg-white">
+    <div className="min-h-screen flex flex-col relative w-full overflow-x-hidden bg-white">
       <CustomCursor />
       
       {/* Central top teal architectural glow */}

@@ -290,33 +290,33 @@ const Skills = () => {
   ];
 
   useEffect(() => {
-    gsap.from(skillHeaderRef.current, {
-      opacity: 0,
-      duration: 1,
-      y: 50,
-      scrollTrigger: {
-        trigger: skillRef.current,
-        start: "top 70%",
-        end: "top 20%",
-      },
-    });
+    let ctx = gsap.context(() => {
+      gsap.from(skillHeaderRef.current, {
+        opacity: 0,
+        duration: 1,
+        y: 50,
+        scrollTrigger: {
+          trigger: skillRef.current,
+          start: "top 70%",
+          end: "top 20%",
+        },
+      });
 
-    // Animate cards fading in
-    gsap.from(skillConstantsRef.current.children, {
-      opacity: 0,
-      y: 40,
-      duration: 0.8,
-      stagger: 0.1,
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: skillRef.current,
-        start: "top 60%",
-      },
-    });
+      // Animate cards fading in
+      gsap.from(skillConstantsRef.current.children, {
+        opacity: 0,
+        y: 40,
+        duration: 0.8,
+        stagger: 0.1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: skillRef.current,
+          start: "top 60%",
+        },
+      });
+    }, skillRef);
 
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (

@@ -5,7 +5,7 @@ import useScrollToSection from "../../hooks/useScrollToSection";
 
 const Navbar = () => {
   const lastScrollY = useRef(0);
-  
+
   const navbarRef = useRef(null);
   const headingRef = useRef(null);
 

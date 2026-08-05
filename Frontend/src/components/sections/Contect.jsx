@@ -87,7 +87,7 @@ const Contect = () => {
     );
 
     return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
+      tl.kill();
     };
   }, []);
 

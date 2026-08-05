@@ -93,7 +93,6 @@ const Projects = () => {
 
     return () => {
       timelines.forEach((tl) => tl.kill());
-      ScrollTrigger.getAll().forEach((st) => st.kill());
     };
   }, []);
 
