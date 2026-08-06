@@ -186,9 +186,9 @@ const AllProjects = () => {
                 </>
               )}
 
-              <div className="relative w-full h-full flex flex-col items-center justify-center max-w-7xl max-h-[95vh] md:max-h-full">
+              <div className="relative w-full h-full flex flex-col items-center justify-center max-w-7xl max-h-[95vh] md:max-h-full py-4 md:py-8">
                 <button 
-                  className="absolute top-0 right-0 md:-top-4 md:-right-8 text-white/50 hover:text-[#00b8b8] transition-colors cursor-pointer p-2 z-10"
+                  className="absolute top-0 right-0 md:-top-0 md:-right-8 text-white/50 hover:text-[#00b8b8] transition-colors cursor-pointer p-2 z-10"
                   onClick={(e) => {
                     e.stopPropagation();
                     setSelectedProject(null);
@@ -196,17 +196,47 @@ const AllProjects = () => {
                 >
                   <i className="ri-close-line text-4xl"></i>
                 </button>
-                <img 
-                  src={images[currentImageIndex]} 
-                  alt={`${project.title} - preview ${currentImageIndex + 1}`} 
-                  className="max-w-full max-h-[80vh] md:max-h-[85vh] object-contain shadow-2xl cursor-default rounded-sm select-none"
-                  onClick={(e) => e.stopPropagation()}
-                />
-                <div className="text-center mt-4 md:mt-6" onClick={(e) => e.stopPropagation()}>
-                  <h3 className="text-white font-mono font-bold text-lg md:text-xl uppercase tracking-widest">{project.title}</h3>
+                
+                <div className="flex-1 min-h-0 w-full flex items-center justify-center mt-6 md:mt-0">
+                  <img 
+                    src={images[currentImageIndex]} 
+                    alt={`${project.title} - preview ${currentImageIndex + 1}`} 
+                    className="max-w-full max-h-full object-contain shadow-2xl cursor-default rounded-sm select-none"
+                    onClick={(e) => e.stopPropagation()}
+                  />
+                </div>
+                
+                <div className="flex-shrink-0 text-center mt-6 max-w-4xl px-4 md:px-0 w-full" onClick={(e) => e.stopPropagation()}>
+                  <h3 className="text-white font-mono font-bold text-xl md:text-2xl uppercase tracking-widest">{project.title}</h3>
+                  
                   {images.length > 1 && (
-                    <p className="text-white/50 font-mono text-xs md:text-sm mt-1 md:mt-2">{currentImageIndex + 1} / {images.length}</p>
+                    <p className="text-[#00b8b8] font-mono text-xs md:text-sm mt-2 font-bold">{currentImageIndex + 1} / {images.length}</p>
                   )}
+                  
+                  <p className="text-white/80 font-sans text-sm md:text-base mt-4 leading-relaxed max-w-3xl mx-auto line-clamp-4 md:line-clamp-none">
+                    {project.description}
+                  </p>
+                  
+                  <div className="flex flex-wrap justify-center gap-2 mt-4">
+                    {project.techStack.map((tech, i) => (
+                      <span key={i} className="px-2 py-1 bg-white/10 text-white/90 text-[10px] md:text-xs font-mono uppercase tracking-wider rounded-sm">
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="flex justify-center gap-4 mt-6">
+                    {project.live && (
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-black bg-white hover:bg-[#00b8b8] hover:text-white transition-colors px-6 py-2 font-mono text-xs uppercase tracking-widest font-bold">
+                        Live Demo
+                      </a>
+                    )}
+                    {project.github && (
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-white border border-white/30 hover:bg-white hover:text-black transition-colors px-6 py-2 font-mono text-xs uppercase tracking-widest">
+                        GitHub
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>
