@@ -22,7 +22,7 @@ const Home = () => {
       <Hero />
       <About />
       <Skills />
-      <Projects />
+      <Projects limit={3} />
       <Contect />
     </div>
   )
