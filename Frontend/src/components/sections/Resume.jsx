@@ -212,7 +212,7 @@ const Resume = () => {
   }
 
   return (
-    <div className="w-full h-screen bg-[#fafafa] pt-[70px]">
+    <div className="w-full h-screen bg-[#fafafa]">
       <PDFViewer className="w-full h-full border-none">
         <MyDocument />
       </PDFViewer>
