@@ -74,12 +74,12 @@ const CustomCursor = () => {
     <>
       <div 
         ref={cursorRef} 
-        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[9999] mix-blend-difference -ml-1.5 -mt-1.5 hidden md:block opacity-0"
+        className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[99999] mix-blend-difference -ml-1.5 -mt-1.5 hidden md:block opacity-0"
         style={{ willChange: "transform" }}
       />
       <div 
         ref={followerRef} 
-        className="fixed top-0 left-0 w-10 h-10 border border-white/60 rounded-full pointer-events-none z-[9998] mix-blend-difference -ml-5 -mt-5 hidden md:block opacity-0"
+        className="fixed top-0 left-0 w-10 h-10 border border-white/60 rounded-full pointer-events-none z-[99998] mix-blend-difference -ml-5 -mt-5 hidden md:block opacity-0"
         style={{ willChange: "transform" }}
       />
     </>

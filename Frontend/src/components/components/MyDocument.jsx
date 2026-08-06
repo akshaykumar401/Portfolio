@@ -6,7 +6,7 @@ import {
   StyleSheet,
   Link,
 } from "@react-pdf/renderer";
-import { resumeData } from "./resumeData.js";
+import { resumeData } from "../../data/resumeData.js";
 
 const PRIMARY_COLOR = "#1e293b"; // Slate-800
 const SECONDARY_COLOR = "#475569"; // Slate-600

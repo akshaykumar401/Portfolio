@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import MyDocument from "../components/MyDocument.jsx";
 import { PDFViewer, PDFDownloadLink } from "@react-pdf/renderer";
-import { resumeData } from "../components/resumeData.js";
+import { resumeData } from "../../data/resumeData.js";
 
 const MobileResume = () => {
   const { personalInfo, education, experience, skills, projects } = resumeData;
