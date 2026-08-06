@@ -9,9 +9,56 @@ const Skills = () => {
   const skillRef = useRef();
   const skillHeaderRef = useRef();
   const skillConstantsRef = useRef();
-  
+
   // (Full skills array maintained exactly as originally defined)
   const skills = [
+    {
+      heading: "Languages",
+      skill: [
+        {
+          skillName: "C",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/c-program-icon.png",
+          imageAlt: "C Icon",
+        },
+        {
+          skillName: "C++",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/c-plus-plus-programming-language-icon.png",
+          imageAlt: "C++ Icon",
+        },
+        {
+          skillName: "JavaScript",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/javascript-programming-language-icon.png",
+          imageAlt: "JavaScript Icon",
+        },
+        {
+          skillName: "TypeScript",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/typescript-programming-language-icon.png",
+          imageAlt: "TypeScript Icon",
+        },
+        {
+          skillName: "HTML",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/html-icon.png",
+          imageAlt: "HTML Icon",
+        },
+        {
+          skillName: "Python",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/python-programming-language-icon.png",
+          imageAlt: "Python Icon",
+        },
+        {
+          skillName: "PHP",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/php-programming-language-icon.png",
+          imageAlt: "PHP Icon",
+        },
+      ],
+    },
     {
       heading: "Frontend",
       skill: [
@@ -28,16 +75,34 @@ const Skills = () => {
           imageAlt: "CSS Icon",
         },
         {
-          skillName: "JS",
+          skillName: "JavaScript",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/javascript-programming-language-icon.png",
-          imageAlt: "JS Icon",
+          imageAlt: "JavaScript Icon",
         },
         {
-          skillName: "React JS",
+          skillName: "TypeScript",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/typescript-programming-language-icon.png",
+          imageAlt: "TypeScript Icon",
+        },
+        {
+          skillName: "React",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/react-js-icon.png",
           imageAlt: "React Icon",
+        },
+        {
+          skillName: "Django",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/django-icon.png",
+          imageAlt: "Django Icon",
+        },
+        {
+          skillName: "React Native",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/react-native-app-icon.png",
+          imageAlt: "React Native Icon",
         },
         {
           skillName: "Tailwind CSS",
@@ -63,22 +128,28 @@ const Skills = () => {
       heading: "Backend",
       skill: [
         {
-          skillName: "JS",
+          skillName: "JavaScript",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/javascript-programming-language-icon.png",
-          imageAlt: "JS Icon",
+          imageAlt: "JavaScript Icon",
         },
         {
-          skillName: "Node JS",
+          skillName: "TypeScript",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/typescript-programming-language-icon.png",
+          imageAlt: "TypeScript Icon",
+        },
+        {
+          skillName: "Node",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/node-js-icon.png",
           imageAlt: "Node JS Icon",
         },
         {
-          skillName: "Express JS",
+          skillName: "Express",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/express-js-icon.png",
-          imageAlt: "Express JS Icon",
+          imageAlt: "Express Icon",
         },
         {
           skillName: "MongoDB",
@@ -99,10 +170,57 @@ const Skills = () => {
           imageAlt: "Flask Icon",
         },
         {
+          skillName: "Django",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/django-icon.png",
+          imageAlt: "Django Icon",
+        },
+        {
+          skillName: "Django Rest Framework",
+          imageURL:
+            "https://gaussian37.github.io/assets/img/python/rest/rest.png",
+          imageAlt: "Django Rest Framework Icon",
+        },
+        {
           skillName: "PHP",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/php-programming-language-icon.png",
           imageAlt: "PHP Icon",
+        },
+      ],
+    },
+    {
+      heading: "Artificial Intelligence",
+      skill: [
+        {
+          skillName: "Artificial Intelligence",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/file-and-folder-type/ai-file-icon.png",
+          imageAlt: "Artificial Intelligence Icon",
+        },
+        {
+          skillName: "Machine Learning",
+          imageURL:
+            "https://uxwing.com/wp-content/themes/uxwing/download/internet-network-technology/tech-icon.png",
+          imageAlt: "Machine Learning Icon",
+        },
+        {
+          skillName: "LLM",
+          imageURL:
+            "https://static.vecteezy.com/system/resources/previews/078/692/371/non_2x/llm-brain-network-line-icon-large-language-model-outline-vector.jpg",
+          imageAlt: "LLM Icon",
+        },
+        {
+          skillName: "RAG",
+          imageURL:
+            "https://alhena.ai/blog/content/images/2025/05/ChatGPTImageMay4202511_13_21AM-ezgif.com-png-to-webp-converter.webp",
+          imageAlt: "RAG Icon",
+        },
+        {
+          skillName: "Agentic AI",
+          imageURL:
+            "https://cdn3d.iconscout.com/3d/premium/thumb/ai-agency-core-3d-icon-png-download-12002312.png",
+          imageAlt: "Agentic AI Icon",
         },
       ],
     },
@@ -140,6 +258,18 @@ const Skills = () => {
           imageAlt: "WebStorm Icon",
         },
         {
+          skillName: "Antigravity",
+          imageURL:
+            "https://antigravity.google/assets/image/brand/antigravity-icon__full-color.png",
+          imageAlt: "Antigravity Icon",
+        },
+        {
+          skillName: "Anaconda",
+          imageURL:
+            "https://avatars.githubusercontent.com/u/497012?v=4",
+          imageAlt: "Anaconda Icon",
+        },
+        {
           skillName: "Postman",
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/postman-icon.png",
@@ -150,47 +280,6 @@ const Skills = () => {
           imageURL:
             "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/vim-icon.png",
           imageAlt: "VIM Icon",
-        },
-      ],
-    },
-    {
-      heading: "Languages",
-      skill: [
-        {
-          skillName: "C",
-          imageURL:
-            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/c-program-icon.png",
-          imageAlt: "C Icon",
-        },
-        {
-          skillName: "C++",
-          imageURL:
-            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/c-plus-plus-programming-language-icon.png",
-          imageAlt: "C++ Icon",
-        },
-        {
-          skillName: "JS",
-          imageURL:
-            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/javascript-programming-language-icon.png",
-          imageAlt: "JS Icon",
-        },
-        {
-          skillName: "HTML",
-          imageURL:
-            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/html-icon.png",
-          imageAlt: "HTML Icon",
-        },
-        {
-          skillName: "Python",
-          imageURL:
-            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/python-programming-language-icon.png",
-          imageAlt: "Python Icon",
-        },
-        {
-          skillName: "PHP",
-          imageURL:
-            "https://uxwing.com/wp-content/themes/uxwing/download/brands-and-social-media/php-programming-language-icon.png",
-          imageAlt: "PHP Icon",
         },
       ],
     },
