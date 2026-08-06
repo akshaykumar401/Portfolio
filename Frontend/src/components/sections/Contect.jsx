@@ -16,6 +16,7 @@ const Contect = () => {
   const [error, setError] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const [success, setSuccess] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
   const showError = (msg) => {
     setError(true);
@@ -47,6 +48,7 @@ const Contect = () => {
     formData.append("email", email);
     formData.append("content", message);
 
+    setIsLoading(true);
     try {
       const response = await axios.post("/api/send-mail", formData);
       if (response.status === 200) {
@@ -58,6 +60,8 @@ const Contect = () => {
     } catch (error) {
       console.log(error);
       showError("Something went wrong");
+    } finally {
+      setIsLoading(false);
     }
 
     // Hide success message after 5 seconds
@@ -169,13 +173,18 @@ const Contect = () => {
 
           <div className="flex justify-center">
             <button
-              className="group relative flex items-center justify-center px-12 h-12 text-xs font-mono font-bold text-white uppercase tracking-widest transition-all duration-300 bg-[#008080] hover:bg-[#006666] shadow-[0_4px_14px_rgba(0,128,128,0.3)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.5)] w-full md:w-auto hover:-translate-y-1 rounded-full"
+              className="group relative flex items-center justify-center px-12 h-12 text-xs font-mono font-bold text-white uppercase tracking-widest transition-all duration-300 bg-[#008080] hover:bg-[#006666] shadow-[0_4px_14px_rgba(0,128,128,0.3)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.5)] w-full md:w-auto hover:-translate-y-1 rounded-full disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-[0_4px_14px_rgba(0,128,128,0.3)]"
               onClick={sendMain}
+              disabled={isLoading}
             >
-              <span className="mr-2">Send Message</span>
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-              </svg>
+              <span className="mr-2">{isLoading ? "Sending..." : "Send Message"}</span>
+              {isLoading ? (
+                <i className="ri-loader-4-line text-lg animate-spin"></i>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              )}
             </button>
           </div>
         </div>

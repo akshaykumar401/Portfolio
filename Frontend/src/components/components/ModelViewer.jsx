@@ -42,7 +42,7 @@ const ModelViewer = ({
     <div className={`relative ${className}`}>
       {/* We use frameloop="always" or "demand", default is always which is fine. 
           Performance tip: you can set dpr={[1, 2]} to cap resolution on high-DPI screens. */}
-      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 5], fov: 45 }}>
+      <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 6.5], fov: 45 }}>
 
         {/* Soft, premium lighting for "Light Architectural" vibe */}
         <ambientLight intensity={0.6} />

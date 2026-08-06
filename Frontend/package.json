@@ -1,7 +1,7 @@
 {
   "name": "portfolio",
   "private": true,
-  "version": "0.1.4",
+  "version": "1.1.4",
   "description": "Portfolio website built with React, Tailwind CSS, and GSAP. Features a modern design with smooth animations and responsive layout. Includes a custom theme and various components for showcasing projects and skills. Supports dark mode and is optimized for performance. Built using Vite for fast development and build times.",
   "keywords": [
     "react",

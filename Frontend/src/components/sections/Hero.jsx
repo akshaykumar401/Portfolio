@@ -16,9 +16,9 @@ const Hero = () => {
   useEffect(() => {
     const handleResize = () => {
       if (window.innerWidth < 640) {
-        setModelScale(1.2); // Mobile (larger scale)
+        setModelScale(0.85); // Mobile (smaller scale to prevent cropping)
       } else if (window.innerWidth < 1024) {
-        setModelScale(1.1); // Tablet (larger scale)
+        setModelScale(0.95); // Tablet
       } else if (window.innerWidth >= 1536) {
         setModelScale(1.2); // 2K/4K Desktop
       } else {
