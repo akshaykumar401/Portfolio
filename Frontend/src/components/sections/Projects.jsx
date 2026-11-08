@@ -138,23 +138,23 @@ const Projects = ({ limit }) => {
                 <p className="text-zinc-600 font-sans text-sm leading-relaxed line-clamp-3 pr-4">
                   {slide.description}
                 </p>
-                <div className="flex gap-4 pt-2 opacity-90 group-hover:opacity-100 transition-opacity">
+                <div className="flex gap-3 pt-2 opacity-90 group-hover:opacity-100 transition-opacity">
                   <a
                     href={slide.live}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center justify-center px-4 py-2 bg-black text-white font-mono text-xs uppercase tracking-wider hover:bg-[#00b8b8] transition-all duration-300 shadow-[3px_3px_0px_0px_rgba(0,184,184,0.5)] hover:shadow-[0px_0px_0px_0px_rgba(0,184,184,1)] hover:translate-x-[3px] hover:translate-y-[3px]"
+                    className="flex items-center justify-center px-3 py-1.5 bg-black text-white font-mono text-[11px] uppercase tracking-wider hover:bg-[#00b8b8] transition-all duration-300 shadow-[2px_2px_0px_0px_rgba(0,184,184,0.5)] hover:shadow-[0px_0px_0px_0px_rgba(0,184,184,1)] hover:translate-x-[2px] hover:translate-y-[2px]"
                   >
-                    Live Demo <i className="ri-external-link-line ml-2"></i>
+                    Live Demo <i className="ri-external-link-line ml-1.5"></i>
                   </a>
                   {slide.github && (
                     <a
                       href={slide.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center justify-center px-4 py-2 border border-zinc-300 text-zinc-600 font-mono text-xs uppercase tracking-wider hover:border-black hover:text-black hover:bg-zinc-50 transition-all duration-300"
+                      className="flex items-center justify-center px-3 py-1.5 border border-zinc-300 text-zinc-600 font-mono text-[11px] uppercase tracking-wider hover:border-black hover:text-black hover:bg-zinc-50 transition-all duration-300"
                     >
-                      GitHub <i className="ri-github-fill ml-2 text-sm"></i>
+                      GitHub <i className="ri-github-fill ml-1.5 text-xs"></i>
                     </a>
                   )}
                 </div>
@@ -246,14 +246,14 @@ const Projects = ({ limit }) => {
                     ))}
                   </div>
 
-                  <div className="flex justify-center gap-4 mt-6">
+                  <div className="flex justify-center gap-3 mt-5">
                     {project.live && (
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-black bg-white hover:bg-[#00b8b8] hover:text-white transition-colors px-6 py-2 font-mono text-xs uppercase tracking-widest font-bold">
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-black bg-white hover:bg-[#00b8b8] hover:text-white transition-colors px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider font-bold">
                         Live Demo
                       </a>
                     )}
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-white border border-white/30 hover:bg-white hover:text-black transition-colors px-6 py-2 font-mono text-xs uppercase tracking-widest">
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-white border border-white/30 hover:bg-white hover:text-black transition-colors px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider">
                         GitHub
                       </a>
                     )}

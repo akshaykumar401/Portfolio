@@ -3,75 +3,86 @@ export const resumeData = {
     name: "Akshay Kumar",
     email: "akshaykumar835103@gmail.com",
     phone: "+91 9546024788",
+    location: "Ranchi, Jharkhand, India",
     portfolio: "https://akshay-kumar-two.vercel.app/",
+    portfolioDisplay: "akshay-kumar-two.vercel.app",
     linkedin: "https://www.linkedin.com/in/akshay-kumar-2512b529a",
-    github: "https://github.com/akshaykumar401"
+    linkedinDisplay: "linkedin.com/in/akshay-kumar-2512b529a",
+    github: "https://github.com/akshaykumar401",
+    githubDisplay: "github.com/akshaykumar401",
+    summary: "Computer Science and Engineering student with hands-on experience in full-stack web development, Python, JavaScript, and Machine Learning. Proven ability to build and deploy scalable web platforms, REST APIs, and AI-driven applications with modern frameworks.",
+    dob: "28th March 2006",
+    gender: "Male",
+    maritalStatus: "Single",
+    languages: "Hindi, English",
+    address: "Krishna Nagar Beside BPS Play School, Tatisilwai, Ranchi, Jharkhand - 835103",
+    interests: ["Inventing Something New"]
   },
   education: [
     {
       schoolName: "Sarala Birla University",
-      degree: "Bachelor of Technology in Computer Science and Engineering",
+      degree: "B.Tech in Computer Science and Engineering",
       location: "Ranchi, Jharkhand",
-      date: "Aug 2023 - Present",
-      coursework: "Operating Systems, Data Structures, Analysis of Algorithms, Artificial Intelligence, Machine Learning, Networking, Databases"
+      date: "Aug 2023 – Present",
+      grade: "CGPA: 8.54",
+      coursework: "Data Structures & Algorithms, Operating Systems, Database Management Systems, Machine Learning, Artificial Intelligence, Computer Networks"
+    },
+    {
+      schoolName: "Gossner College",
+      degree: "Higher Secondary (12th) – JAC",
+      location: "Ranchi, Jharkhand",
+      date: "2021 – 2023",
+      grade: "Percentage: 55.8%"
+    },
+    {
+      schoolName: "Gautam Buddha International School",
+      degree: "Secondary School (10th) – CBSE",
+      location: "Ranchi, Jharkhand",
+      date: "2020 – 2021",
+      grade: "Percentage: 64.4%"
     }
   ],
   experience: [
     {
       company: "Codezeal Technology Private Limited",
       role: "Python Developer Intern",
-      location: "Namkum, Ranchi, Jharkhand",
-      date: "4 July 2026 - 4 Aug 2026",
+      location: "Ranchi, Jharkhand",
+      date: "July 2026 – August 2026",
       projectName: "Nextstop Travel Agency",
       github: "https://github.com/akshaykumar401/Tour_-_Traval",
       liveDemo: "https://nextstop-7slu.onrender.com/",
-      techStack: "Django, MongoDB, Razorpay API, Flask, Tailwind CSS, Gemini API",
+      techStack: "Python, Django, MongoDB, Flask, Razorpay API, Tailwind CSS, Gemini API",
       bullets: [
-        "Developed a full-stack travel agency website using Python, Django, and MongoDB, features detailed tour packages with images, itineraries, and pricing.",
-        "Implemented a secure authentication system using Django auth for user sign-up, login, and logout, along with role-based access control for admins and guests.",
-        "Integrated Razorpay payment gateway for seamless booking transactions and added interactive elements like a floating chat Agent for user support."
+        "Architected and deployed a full-stack tour and travel platform with tour catalog management, dynamic itineraries, and role-based access control (RBAC).",
+        "Integrated Razorpay payment gateway API to handle secure online booking transactions.",
+        "Implemented an AI-driven chatbot powered by Google Gemini API to automate real-time customer support queries."
       ]
-    },
-    {
-      company: "NayaPankh Foundation",
-      role: "AI Web Development Intern",
-      location: "Remote",
-      date: "27 May 2026 - 27 july 2026",
-      projectName: "AI Assistant for NayaPankh Foundation",
-      github: "https://github.com/akshaykumar401/AI-Web-Devlopment--Internship-2026--By-NayePankh-Foundation",
-      liveDemo: "https://internship-frontend-rho-orpin.vercel.app/",
-      techStack: "React, Flask, Google AI API, Tailwind CSS",
-      bullets: [
-        "Developed a full-stack AI web application using React, Flask, Google API, and Tailwind CSS",
-        "Integrated Google AI API to generate intelligent responses based on user input.",
-        "Wrote clean, reusable, and modular code to improve maintainability and scalability."
-      ]
-    },
+    }
   ],
   skills: [
     {
       category: "Languages",
-      list: "C, C++, Python, JavaScript, TypeScript, HTML, PHP, SQL"
+      list: "Python, JavaScript, TypeScript, C, C++, HTML5, CSS3, PHP, SQL"
     },
     {
       category: "Frontend",
-      list: "HTML, CSS, Tailwind CSS, JavaScript, TypeScript, React, React Native, Django, GSAP, Three.js"
+      list: "React.js, React Native, Tailwind CSS, GSAP, Three.js, Redux Toolkit, HTML5, CSS3"
     },
     {
       category: "Backend",
-      list: "Express, Flask, Node, JavaScript, TypeScript, PHP, Django Rest Framework, MySQL, MongoDB"
+      list: "Node.js, Express.js, Django, Django REST Framework, Flask, RESTful APIs"
     },
     {
-      category: "AI",
-      list: "Machine Learning, LLM, AI, Gemini API, Google AI API, RAG"
+      category: "Databases & Cloud",
+      list: "MongoDB, MySQL, Cloudinary"
     },
     {
-      category: "Tools",
+      category: "AI & Machine Learning",
+      list: "Machine Learning, LLMs, Generative AI, RAG, Random Forest, Gemini API, Google AI API"
+    },
+    {
+      category: "Developer Tools",
       list: "Git, GitHub, Postman, VS Code, Vim, Antigravity, Anaconda, PyCharm"
-    },
-    {
-      category: "Core Concepts",
-      list: "Data Structures & Algorithms, Object-Oriented Programming"
     }
   ],
   projects: [
@@ -79,90 +90,79 @@ export const resumeData = {
       name: "Tour & Travel Website",
       github: "https://github.com/akshaykumar401/Tour_-_Traval",
       liveDemo: "https://nextstop-7slu.onrender.com/",
-      techStack: "Python, Django, Razorpay, Flask, HTML, CSS, Javascript, Cloudinary",
+      techStack: "Python, Django, Razorpay API, Flask, HTML, CSS, JavaScript, Cloudinary",
       bullets: [
-        "Developed a full-stack travel agency website featuring complete tour management, detailed travel packages, and intuitive booking flows.",
-        "Integrated Razorpay for secure payments and implemented user authentication for an optimized user experience."
+        "Engineered an end-to-end travel agency web application featuring full tour package management, itinerary scheduling, and intuitive booking flows.",
+        "Integrated Razorpay API for secure payment processing and implemented JWT session authentication for an optimized user experience."
       ]
     },
     {
       name: "Throat Chakra Detection using ML",
       github: "https://github.com/akshaykumar401/SBU-Disese-Detect-using-Chakras",
       liveDemo: "https://github.com/akshaykumar401/SBU-Disese-Detect-using-Chakras",
-      techStack: "Python, Machine Learning, Random Forest, API, React, Tailwind CSS, JavaScript",
+      techStack: "Python, Machine Learning, Random Forest, REST API, React, Tailwind CSS, JavaScript",
       bullets: [
-        "Engineered a robust Machine Learning application designed for the monitoring of Throat Chakra and Thyroid health.",
-        "Implemented a Random Forest algorithm to accurately detect and classify related conditions."
+        "Built a healthcare Machine Learning system applying Random Forest classification to monitor and identify thyroid and throat chakra conditions.",
+        "Trained ML models on clinical parameters and connected predictions to a responsive React dashboard via REST API."
       ]
     },
     {
-      name: "AI Web Devlopment Internship",
-      github: "https://github.com/akshaykumar401/AI-Web-Devlopment--Internship-2026--By-NayePankh-Foundation",
-      liveDemo: "https://internship-frontend-rho-orpin.vercel.app/",
-      techStack: "React, Flask, GEMINI API, Tailwind CSS, JavaScript, HTML, CSS, Python",
+      name: "Lio — URL Shortener",
+      github: "https://github.com/akshaykumar401/Lio",
+      liveDemo: "https://lio-orcin.vercel.app/",
+      techStack: "React, TypeScript, Node.js, Express.js, MongoDB, JWT, Redux Toolkit, Tailwind CSS",
       bullets: [
-        "Developed a responsive, full-stack application using React for the frontend and Flask for the backend.",
-        "Integrated the Gemini API to enable intelligent AI-powered features, significantly enhancing the overall user experience."
+        "Architected a scalable URL shortening microservice with custom alias creation and secure JWT-based user authentication.",
+        "Integrated real-time click-tracking analytics, redirect latency optimization, and Redux Toolkit state management."
+      ]
+    },
+    {
+      name: "Khabri — News Platform",
+      github: "https://github.com/akshaykumar401/khabri-web",
+      liveDemo: "https://khabri-web.vercel.app/",
+      techStack: "React, Node.js, Express.js, MongoDB, Tailwind CSS",
+      bullets: [
+        "Developed a responsive real-time news platform delivering curated article feeds with category filtering and instant search.",
+        "Optimized frontend component rendering and backend aggregation queries for high-speed page loads."
       ]
     },
     {
       name: "Proposal Website",
       github: "https://github.com/akshaykumar401/Propose-Pookie",
       liveDemo: "https://propose-pookie.vercel.app/",
-      techStack: "React, Tailwind CSS, GSAP, TypeScript, Three.js",
+      techStack: "React, Three.js, GSAP, TypeScript, Tailwind CSS",
       bullets: [
-        "Designed a visually stunning proposal website featuring an immersive and interactive 3D interface using Three.js.",
-        "Delivered a seamless user experience with smooth GSAP animations and a modern, responsive aesthetic."
+        "Designed an interactive 3D web experience with Three.js graphics and smooth 60fps GSAP animation timelines.",
+        "Implemented fully responsive mobile-first layouts with modern aesthetics and cross-browser performance tuning."
       ]
+    }
+  ],
+  certifications: [
+    {
+      title: "Web Development Virtual Internship",
+      issuer: "CodeZoner EdTech Private Limited"
     },
     {
-      name: "Chat Bot",
-      github: "https://github.com/akshaykumar401/Chat-Bot.",
-      liveDemo: "https://akshaykumar401.github.io/Chat-Bot./",
-      techStack: "HTML, CSS, JavaScript, API, Node",
-      bullets: [
-        "Integrated Google's Gemini API to power an intelligent chatbot providing conversational responses to queries.",
-        "Leveraged modern UI practices to create a clean design with smooth animations and an intuitive user experience."
-      ]
+      title: "JavaScript Certification",
+      issuer: "Infosys Springboard (Course Completion)"
     },
     {
-      name: "Tic Tac Toe",
-      github: "https://github.com/akshaykumar401/tic-tac-toe",
-      liveDemo: "https://tic-tac-toe-t6yk.onrender.com/",
-      techStack: "Python, Flask, Tailwind CSS, Flask-SocketIO, JavaScript",
-      bullets: [
-        "Built a real-time multiplayer game utilizing Flask-SocketIO for instantaneous bi-directional communication.",
-        "Designed a sleek, modern UI with Tailwind CSS, focusing on smooth interactions and responsive design."
-      ]
+      title: "DEATHON 2026 – Certificate of Participation",
+      issuer: "Institution's Innovation Council, Sarala Birla University, Ranchi"
     },
     {
-      name: "Khabri",
-      github: "https://github.com/akshaykumar401/khabri-web",
-      liveDemo: "https://khabri-web.vercel.app/",
-      techStack: "React, Tailwind CSS, Express, MongoDB, Node",
-      bullets: [
-        "Developed a responsive news platform featuring real-time updates and a clean, intuitive user interface.",
-        "Implemented seamless animations and optimized components to enhance user experience and performance."
-      ]
+      title: "Adobe University Hackathon – Certificate of Participation",
+      issuer: "Adobe / Unstop"
+    }
+  ],
+  seminars: [
+    {
+      title: "One-Day Workshop on Cyber Security",
+      issuer: "Coding Club, Sarala Birla University, Ranchi"
     },
     {
-      name: "Calculator",
-      github: "https://github.com/akshaykumar401/web-claculator",
-      liveDemo: "https://akshaykumar401.github.io/web-claculator/",
-      techStack: "HTML, CSS, JavaScript",
-      bullets: [
-        "Created a precise, responsive calculator application with an emphasis on a clean layout and immediate feedback."
-      ]
-    },
-    {
-      name: "Lio.",
-      github: "https://github.com/akshaykumar401/Lio",
-      liveDemo: "https://lio-orcin.vercel.app/",
-      techStack: "React, jwt, express, typescript, mongodb, tailwind css, redux-toolkit",
-      bullets: [
-        "Engineered a full-stack URL shortening service with robust user authentication and authorization.",
-        "Integrated click tracking analytics and enabled custom aliases for enhanced link management."
-      ]
+      title: "Workshop on Future Scope and Skills for Engineering Graduates in Semiconductor Industry",
+      issuer: "Sarala Birla University & L&T (in association with Tiruchipalli Solutions)"
     }
   ]
 };

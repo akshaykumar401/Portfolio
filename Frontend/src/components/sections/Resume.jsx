@@ -4,7 +4,7 @@ import { PDFViewer, PDFDownloadLink } from "@react-pdf/renderer";
 import { resumeData } from "../../data/resumeData.js";
 
 const MobileResume = () => {
-  const { personalInfo, education, experience, skills, projects } = resumeData;
+  const { personalInfo, education, experience, skills, projects, certifications, seminars } = resumeData;
 
   return (
     <div className="w-full min-h-screen bg-[#fafafa] text-zinc-600 font-sans pb-32 pt-20 px-4 relative">
@@ -28,6 +28,16 @@ const MobileResume = () => {
             <a href={personalInfo.github} target="_blank" rel="noreferrer" className="hover:text-black transition-colors">GitHub</a>
           </div>
         </div>
+
+        {/* Summary */}
+        {personalInfo.summary && (
+          <section className="bg-white border border-black/5 p-5 rounded-2xl">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-black mb-2 flex items-center gap-2">
+              <i className="ri-user-line text-[#00b8b8]"></i> Summary
+            </h2>
+            <p className="text-sm text-zinc-600 leading-relaxed">{personalInfo.summary}</p>
+          </section>
+        )}
 
         {/* Education */}
         <section>
@@ -70,14 +80,14 @@ const MobileResume = () => {
                   </div>
                   
                   {(exp.github || exp.liveDemo) && (
-                    <div className="flex gap-4 mb-4">
+                    <div className="flex gap-2.5 mb-3">
                       {exp.github && (
-                        <a href={exp.github} target="_blank" rel="noreferrer" className="text-xs flex items-center gap-1 text-zinc-500 hover:text-black transition-colors">
+                        <a href={exp.github} target="_blank" rel="noreferrer" className="text-[11px] px-2.5 py-0.5 bg-black/5 hover:bg-black/10 rounded-md text-zinc-600 hover:text-black transition-colors flex items-center gap-1 font-medium">
                           <i className="ri-github-fill"></i> Source
                         </a>
                       )}
                       {exp.liveDemo && (
-                        <a href={exp.liveDemo} target="_blank" rel="noreferrer" className="text-xs flex items-center gap-1 text-[#00b8b8] hover:text-[#008080] transition-colors">
+                        <a href={exp.liveDemo} target="_blank" rel="noreferrer" className="text-[11px] px-2.5 py-0.5 bg-[#00b8b8]/15 hover:bg-[#00b8b8]/25 text-[#008080] rounded-md transition-colors flex items-center gap-1 font-medium">
                           <i className="ri-external-link-line"></i> Live Demo
                         </a>
                       )}
@@ -141,14 +151,14 @@ const MobileResume = () => {
               <div key={idx} className="bg-white border border-black/5 p-5 rounded-2xl hover:border-[#00b8b8]/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-all">
                 <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center mb-4">
                   <h3 className="text-lg font-semibold text-black mb-3 sm:mb-0">{project.name}</h3>
-                  <div className="flex gap-3">
+                  <div className="flex gap-2">
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noreferrer" className="text-xs px-3 py-1.5 bg-black/5 hover:bg-black/10 rounded-lg text-zinc-600 hover:text-black transition-colors flex items-center gap-1">
+                      <a href={project.github} target="_blank" rel="noreferrer" className="text-[11px] px-2.5 py-1 bg-black/5 hover:bg-black/10 rounded-md text-zinc-600 hover:text-black transition-colors flex items-center gap-1 font-medium">
                         <i className="ri-github-fill"></i> GitHub
                       </a>
                     )}
                     {project.liveDemo && (
-                      <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-xs px-3 py-1.5 bg-[#008080] hover:bg-[#006666] rounded-lg text-white transition-colors flex items-center gap-1 shadow-[0_4px_14px_rgba(0,128,128,0.3)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.5)]">
+                      <a href={project.liveDemo} target="_blank" rel="noreferrer" className="text-[11px] px-2.5 py-1 bg-[#008080] hover:bg-[#006666] rounded-md text-white transition-colors flex items-center gap-1 shadow-sm font-medium">
                         <i className="ri-external-link-line"></i> Live Demo
                       </a>
                     )}
@@ -173,20 +183,72 @@ const MobileResume = () => {
             ))}
           </div>
         </section>
+
+        {/* Certifications */}
+        {certifications && certifications.length > 0 && (
+          <section>
+            <h2 className="text-xl font-bold text-black mb-6 border-b border-[#00b8b8]/20 pb-2 flex items-center gap-2">
+              <i className="ri-award-line text-[#00b8b8]"></i> Assessments & Certifications
+            </h2>
+            <div className="space-y-4">
+              {certifications.map((item, idx) => (
+                <div key={idx} className="bg-white border border-black/5 p-4 rounded-xl hover:border-[#00b8b8]/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-all flex items-start gap-3">
+                  <span className="text-[#00b8b8] mt-1 flex-shrink-0">•</span>
+                  <div className="text-sm">
+                    {typeof item === "string" ? (
+                      <span className="text-zinc-600">{item}</span>
+                    ) : (
+                      <>
+                        <span className="font-semibold text-black">{item.title}</span>
+                        {item.issuer && <span className="text-zinc-500"> ({item.issuer})</span>}
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Seminars & Workshops */}
+        {seminars && seminars.length > 0 && (
+          <section>
+            <h2 className="text-xl font-bold text-black mb-6 border-b border-[#00b8b8]/20 pb-2 flex items-center gap-2">
+              <i className="ri-presentation-line text-[#00b8b8]"></i> Seminars & Workshops
+            </h2>
+            <div className="space-y-4">
+              {seminars.map((item, idx) => (
+                <div key={idx} className="bg-white border border-black/5 p-4 rounded-xl hover:border-[#00b8b8]/30 hover:shadow-[0_20px_40px_rgba(0,0,0,0.05)] transition-all flex items-start gap-3">
+                  <span className="text-[#00b8b8] mt-1 flex-shrink-0">•</span>
+                  <div className="text-sm">
+                    {typeof item === "string" ? (
+                      <span className="text-zinc-600">{item}</span>
+                    ) : (
+                      <>
+                        <span className="font-semibold text-black">{item.title}</span>
+                        {item.issuer && <span className="text-zinc-500"> ({item.issuer})</span>}
+                      </>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
       
       {/* Floating Download Button */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm">
+      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
         <PDFDownloadLink
           document={<MyDocument />}
           fileName="Akshay_Kumar_Resume.pdf"
-          className="group flex items-center justify-center w-full px-6 py-4 text-sm font-semibold text-white transition-all duration-300 bg-[#008080] rounded-2xl hover:bg-[#006666] shadow-[0_8px_30px_rgba(0,128,128,0.4)] hover:shadow-[0_8px_40px_rgba(0,128,128,0.6)] backdrop-blur-md"
+          className="group flex items-center justify-center px-5 py-2.5 text-xs font-medium text-white transition-all duration-300 bg-[#008080] rounded-full hover:bg-[#006666] shadow-[0_4px_20px_rgba(0,128,128,0.35)] hover:shadow-[0_6px_25px_rgba(0,128,128,0.5)] backdrop-blur-md"
         >
           {({ loading }) => (
             <>
               <span className="mr-2">{loading ? "Generating PDF..." : "Download ATS Resume PDF"}</span>
-              {!loading && <i className="ri-download-2-line text-lg group-hover:translate-y-1 transition-transform"></i>}
-              {loading && <i className="ri-loader-4-line text-lg animate-spin"></i>}
+              {!loading && <i className="ri-download-2-line text-sm group-hover:translate-y-0.5 transition-transform"></i>}
+              {loading && <i className="ri-loader-4-line text-sm animate-spin"></i>}
             </>
           )}
         </PDFDownloadLink>

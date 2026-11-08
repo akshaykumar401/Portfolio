@@ -86,10 +86,10 @@ const Hero = () => {
               A forward-thinking software engineer building high-performance web applications with a focus on absolute perfection in architecture and user experience.
             </p>
 
-            <div ref={buttonRef} className="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <div ref={buttonRef} className="flex flex-wrap items-center justify-center lg:justify-start gap-3">
               <Link
                 to="/resume"
-                className="inline-flex items-center justify-center px-8 py-3.5 text-sm font-mono font-bold text-white uppercase tracking-wider transition-all duration-300 bg-[#008080] hover:bg-[#006666] shadow-[0_4px_14px_rgba(0,128,128,0.4)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.6)] rounded-sm"
+                className="inline-flex items-center justify-center px-5 py-2.5 text-xs font-mono font-bold text-white uppercase tracking-wider transition-all duration-300 bg-[#008080] hover:bg-[#006666] shadow-[0_4px_14px_rgba(0,128,128,0.4)] hover:shadow-[0_6px_20px_rgba(0,128,128,0.6)] rounded-sm"
               >
                 Download Resume
               </Link>
@@ -97,7 +97,7 @@ const Hero = () => {
                 href="https://github.com/akshaykumar401"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-mono font-bold text-[#008080] border border-[#008080]/30 bg-[#008080]/5 uppercase tracking-wider transition-all duration-300 hover:bg-[#008080]/10 hover:border-[#008080] rounded-sm"
+                className="inline-flex items-center justify-center px-4 py-2.5 text-xs font-mono font-bold text-[#008080] border border-[#008080]/30 bg-[#008080]/5 uppercase tracking-wider transition-all duration-300 hover:bg-[#008080]/10 hover:border-[#008080] rounded-sm"
               >
                 GitHub
               </a>

@@ -225,14 +225,14 @@ const AllProjects = () => {
                     ))}
                   </div>
 
-                  <div className="flex justify-center gap-4 mt-6">
+                  <div className="flex justify-center gap-3 mt-5">
                     {project.live && (
-                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-black bg-white hover:bg-[#00b8b8] hover:text-white transition-colors px-6 py-2 font-mono text-xs uppercase tracking-widest font-bold">
+                      <a href={project.live} target="_blank" rel="noopener noreferrer" className="text-black bg-white hover:bg-[#00b8b8] hover:text-white transition-colors px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider font-bold">
                         Live Demo
                       </a>
                     )}
                     {project.github && (
-                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-white border border-white/30 hover:bg-white hover:text-black transition-colors px-6 py-2 font-mono text-xs uppercase tracking-widest">
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-white border border-white/30 hover:bg-white hover:text-black transition-colors px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider">
                         GitHub
                       </a>
                     )}
